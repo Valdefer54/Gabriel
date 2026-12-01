@@ -1,4 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#142337" stroke="#aab8c8" stroke-width="2"/>
-  <path d="M48 19a22 22 0 1 0 4 22V30H33v8h11v3a14 14 0 1 1-2-16z" fill="#f4f6f9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Gabriel, con boina ladeada, gafas redondas y barba</title>
+  <!-- A light keyline keeps the silhouette legible against the navy masthead. -->
+  <path fill="#d9e2ec" stroke="#d9e2ec" stroke-width="6" stroke-linejoin="round" d="M13 44C8 29 34 15 54 11L55 5Q59 2 62 7L63 10C85 8 111 16 117 28Q122 39 106 43L102 52Q107 53 106 63Q105 72 99 75C98 97 84 113 64 122C44 119 27 103 25 82Q17 82 16 72Q15 64 21 61L21 50Q15 50 13 44Z"/>
+  <!-- Face and ear -->
+  <path fill="#d1dbe6" d="M22 47L98 35L101 62L95 86L60 104L26 84Z"/>
+  <path fill="#f7f8f8" d="M43 44L98 36Q102 49 97 60Q103 73 92 82L76 92L48 82Q38 62 43 44Z"/>
+  <path fill="#a6b5c5" d="M28 63Q16 58 18 72Q20 83 30 79Z"/>
+  <path fill="none" stroke="#536579" stroke-width="2.5" stroke-linecap="round" d="M22 68Q26 66 27 74"/>
+  <!-- Brim and wool crown -->
+  <path fill="#142337" d="M21 39L108 28L103 47Q57 45 24 60Z"/>
+  <path fill="#394d64" d="M12 43C7 33 22 20 42 14Q61 6 83 11C99 14 115 20 118 29Q121 36 111 38C82 36 50 54 23 51Q15 51 12 43Z"/>
+  <path fill="#6d8094" d="M16 37Q23 22 49 15Q61 12 74 13C53 15 39 22 30 31Q22 37 16 37Z"/>
+  <path fill="#142337" d="M54 13L55 6Q57 2 60 5L63 11Z"/>
+  <!-- Full beard sweeps under the chin and rises into the sideburns. -->
+  <path fill="#24364c" d="M24 54L34 51Q32 65 39 74Q48 84 59 81Q67 76 74 78Q82 74 90 76Q98 73 101 62C103 87 95 109 65 122C45 118 27 106 24 88Q22 79 25 72Z"/>
+  <path fill="#425970" d="M27 78Q31 92 43 98L39 91Q47 101 55 104Q54 111 64 118Q41 111 32 99Q26 91 27 78Z"/>
+  <path fill="#eff3f7" d="M60 86Q66 83 72 84Q80 80 86 82Q81 92 73 93Q66 94 60 86Z"/>
+  <path fill="#142337" d="M52 84Q57 82 61 78Q68 72 74 77Q79 70 85 73Q90 77 94 76Q91 85 83 84L75 81Q63 90 52 84Z"/>
+  <!-- Nose, rims and eyes -->
+  <path fill="#acbac9" d="M70 56Q72 62 78 66Q80 70 73 72L67 71Q73 68 70 65Z"/>
+  <g stroke="#122237" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="none" stroke-width="4.5" d="M24 59L36 61M61 59Q65 54 71 56M98 52L103 49"/>
+    <g stroke-width="4.5" fill="none">
+      <ellipse cx="48" cy="61" rx="13" ry="12"/>
+      <ellipse cx="85" cy="55" rx="13" ry="12"/>
+    </g>
+    <path stroke-width="3.5" d="M51 60v2M87 53v2"/>
+  </g>
+  <path fill="none" stroke="#8293a5" stroke-width="2" stroke-linecap="round" d="M66 103q6 2 11-2M84 96q4-2 6-6"/>
 </svg>
