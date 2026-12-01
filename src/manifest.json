@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Gabriel",
+  "version": "0.2.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "action": {
+    "default_title": "Abrir Gabriel"
+  },
+  "minimum_chrome_version": "116",
+  "description": "Analiza tweets, noticias, contratos y términos y condiciones con citas del texto abierto.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAplT/8mIQCtTLm/QKCBCmtRTJekvaWpJkDdAIi7MoBRF4xD7/e339Arwp6ogFf8nNWjHyA+f8tKPBTvR+OMJGHMcUs49FhhRbLnW0gFJWYtixmsMeAK+cutZhYOvOUosTPZm7gVq4fnLR0F9T/ltforH+vTmol4ZWCToyvtgtburVYXnc/WY1LbvdvqHOqQztBFTNOFPCGmpCLJQuULUhyXjNuzN7rw29UGVwZGksrpzOPiWcRf5/8Cup5SlTaDQ5CKJzrS+sos6i43il3/XDN09j5elz91Dpwplrei1RGLrtNuXZtsapRkNbJQKV3syE1eewE8Usgoq+UVKLzfDfiQIDAQAB",
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

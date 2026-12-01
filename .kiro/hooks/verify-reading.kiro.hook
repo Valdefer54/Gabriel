@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Verify reading evidence",
+  "description": "Run the local regression tests for text extraction, classification, citation validation and HTTP responses.",
+  "version": "1",
+  "when": { "type": "userTriggered" },
+  "then": { "type": "runCommand", "command": "npm test" }
+}

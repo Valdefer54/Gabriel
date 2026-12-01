@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><span class="mark" aria-hidden="true">¶</span><h1>Gabriel</h1></header>
+<main>
+<section aria-labelledby="source-title">
+<h2 id="source-title">Documento activo</h2>
+<p id="source" class="source">Leyendo la pestaña…</p>
+<p id="info" class="muted" role="status"></p>
+<label id="pick" hidden>Elegir una copia PDF<input id="file" type="file" accept="application/pdf,.pdf"></label>
+<details id="extracted" hidden><summary>Ver texto preparado</summary><pre id="preview"></pre></details>
+</section>
+<form id="analysis">
+<label for="mode">Tipo de documento</label>
+<select id="mode" name="mode">
+<option value="auto">Detectar automáticamente</option>
+<option value="noticia">Noticia</option>
+<option value="tweet">Tweet de X</option>
+<option value="contrato">Contrato</option>
+<option value="terminos">Términos y condiciones</option>
+</select>
+<button id="analyze" class="primary" disabled>Analizar documento</button>
+<small>Analizar o preguntar envía el texto a DeepSeek.</small>
+</form>
+<p id="status" role="status"></p>
+<section id="results" hidden><h2>Puntos de lectura</h2><div id="findings"></div></section>
+<section id="chat" hidden><h2>Conversación</h2><div id="turns"></div>
+<form id="ask"><label for="question">Tu pregunta sobre este documento</label>
+<textarea id="question" rows="2" maxlength="1200" placeholder="¿Qué debería aclarar?" required></textarea>
+<button id="send" class="primary">Preguntar</button></form>
+</section>
+</main>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

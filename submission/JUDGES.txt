@@ -1,0 +1,17 @@
+GABRIEL — DESKTOP CHROME TEST BUILD
+
+This candidate runs on your computer. The entrant still needs to provision free access for judging. Ask the entrant for test access if it is missing from the private Devpost instructions. Judges should not purchase credits or supply a personal provider key.
+
+Local test build
+1. Extract the complete ZIP to a folder you will keep. Use Chrome 116+ and Node.js 22.13+.
+2. For a developer test, put a funded development key after DEEPSEEK_API_KEY= in configuracion.txt. The entrant is responsible for the final judging access arrangement.
+3. Open a terminal in the folder containing this guide. Run the following command and keep the terminal open.
+
+   node --env-file=configuracion.txt server/start.mjs
+
+4. Open chrome://extensions. Enable Developer mode, click Load unpacked and select the dist folder. To use the supplied local HTML example, select Details for the extension and turn on Allow access to file URLs.
+5. Open library-news.html in Chrome, then select Gabriel in the Extensions menu. You can also open a public HTML article. Click Ver texto preparado (Preview text) and Analizar documento (Analyze document). The prepared text goes to DeepSeek when you analyze it or ask a question.
+6. A finding includes a verbatim quotation. Click Ver pasaje en la página (Show passage on page). In the question box enter “How many Saturday visits were counted?” Select Preguntar (Ask). Look for 48 and a quotation about the visit count.
+7. Open a different article or text-based PDF. The old conversation clears. A PDF quote includes its page number. For PDFs the panel may ask you to select a local copy.
+
+The interface and generated explanations are in Spanish. Ctrl+C in the terminal stops the local server. Restart it for another session. A missing-key or balance error means live analysis is unavailable until access is restored.
