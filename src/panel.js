@@ -15,6 +15,23 @@ let revision = 0;
 let activeId;
 let windowId;
 
+const phrases = ['Viendo con ojos objetivos', 'Luchando contra sesgos', 'Leyendo entre líneas'];
+let phraseTimer;
+function loading(phase) {
+  clearInterval(phraseTimer);
+  const dialog = $('loading');
+  if (!phase) { dialog.close(); return; }
+  $('phase').textContent = phase;
+  let index = 0;
+  $('phrase').textContent = phrases[index];
+  if (!dialog.open) dialog.showModal();
+  phraseTimer = setInterval(() => {
+    index = (index + 1) % phrases.length;
+    $('phrase').textContent = phrases[index];
+  }, 3000);
+}
+$('loading').addEventListener('cancel', event => event.preventDefault());
+
 function buttons() {
   if (!request) for (const id of ['send', 'analyze']) $(id).removeAttribute('aria-busy');
   $('analyze').disabled = !source || !!request;
@@ -36,6 +53,7 @@ function forgetAnalysis() {
 
 function reset() {
   revision++;
+  loading('Leyendo el documento…');
   source = undefined;
   $('mode').value = 'auto';
   showDetection('auto');
@@ -84,7 +102,7 @@ $('file').addEventListener('change', async () => {
   } catch (error) {
     if (revision === version) choosePdf(error.message || 'No se pudo leer el PDF.');
   } finally {
-    if (revision === version) $('pick').hidden = false;
+    if (revision === version) { $('pick').hidden = false; loading(); }
     $('file').value = '';
   }
 });
@@ -135,6 +153,8 @@ async function prepare() {
     }
   } catch {
     if (version === revision) choosePdf('No se pudo leer esta pestaña. Puedes elegir un PDF.');
+  } finally {
+    if (revision === version) loading();
   }
 }
 
@@ -148,7 +168,7 @@ async function locate(quote, doc, citedId) {
   if (source !== doc) return;
   const target = { tabId: activeId, documentIds: [doc.documentId] };
   try {
-    await chrome.scripting.insertCSS({ target, css: '::highlight(consejero-cita){background:#ffe092;color:#211c11;text-decoration:underline}' });
+    await chrome.scripting.insertCSS({ target, css: '::highlight(consejero-cita){background:#cfdeef;color:#142337;text-decoration:underline}' });
     const [frame] = await chrome.scripting.executeScript({ target, func: extractPage, args: [quote, doc.tweetId || null, citedId || null] });
     if (frame.result === true) return;
   } catch { /* Keep the citation visible when its location changes. */ }
@@ -205,6 +225,7 @@ async function submit(question) {
   const doc = source;
   const controller = new AbortController();
   request = controller;
+  loading(question ? 'Preparando la respuesta…' : 'Analizando el documento…');
   $(question ? 'send' : 'analyze').setAttribute('aria-busy', 'true');
   buttons();
   $('status').textContent = question ? 'Respondiendo…' : 'Analizando…';
@@ -264,7 +285,7 @@ async function submit(question) {
   } catch (error) {
     if (request === controller) $('status').textContent = error.message;
   } finally {
-    if (request === controller) { request = undefined; buttons(); }
+    if (request === controller) { request = undefined; loading(); buttons(); }
   }
 }
 

@@ -26,6 +26,7 @@ def package():
         "manifest.json", "background.js", "context.js", "extract.js", "panel.js",
         "panel.css", "panel.html",
     ]
+    app_files.extend(str(path.relative_to(ROOT / "src")) for path in sorted((ROOT / "src/icons").glob("*")) if path.is_file())
     for name in app_files:
         if (ROOT / "src" / name).read_bytes() != (ROOT / "dist" / name).read_bytes():
             raise SystemExit("Run npm run build before packaging.")

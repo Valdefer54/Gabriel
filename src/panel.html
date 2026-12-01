@@ -7,7 +7,14 @@
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-<header><h1>Gabriel</h1><span class="bookmark" aria-hidden="true"><span>¶</span></span></header>
+<dialog id="loading" aria-labelledby="phase" aria-describedby="phrase">
+  <div class="composition">
+    <div class="orbit"><img src="icons/gabriel.svg" width="84" height="84" alt="Gabriel"></div>
+    <p id="phase" role="status"></p>
+    <p id="phrase"></p>
+  </div>
+</dialog>
+<header><img src="icons/gabriel.svg" width="40" height="40" alt=""><h1>Gabriel</h1></header>
 <main>
 <section aria-labelledby="source-title">
 <h2 id="source-title" class="sr-only">Documento activo</h2>

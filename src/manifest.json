@@ -8,7 +8,13 @@
     "sidePanel"
   ],
   "action": {
-    "default_title": "Abrir Gabriel"
+    "default_title": "Abrir Gabriel",
+    "default_icon": {
+      "16": "icons/gabriel-16.png",
+      "32": "icons/gabriel-32.png",
+      "48": "icons/gabriel-48.png",
+      "128": "icons/gabriel-128.png"
+    }
   },
   "minimum_chrome_version": "116",
   "description": "Analiza tweets, noticias, contratos y términos y condiciones con citas del texto abierto.",
@@ -21,5 +27,11 @@
   },
   "background": {
     "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/gabriel-16.png",
+    "32": "icons/gabriel-32.png",
+    "48": "icons/gabriel-48.png",
+    "128": "icons/gabriel-128.png"
   }
 }
