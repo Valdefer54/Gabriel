@@ -20,7 +20,7 @@ Copy `.env.example` to `.env`, set `DEEPSEEK_API_KEY` for local development and 
 
 On X, open a post using its timestamp, then open the advisor. Preview the post and the replies loaded below it. Analyze it for reported news, possible hate speech and reasoning fallacies, or ask a question directly. The advisor also explains cues for memes, sarcasm and possible ragebait, using available text and image descriptions. Each finding includes supporting text. Evidence identifies the original post or the specific reply it came from.
 
-Open an article and select **Gabriel** from Chrome's Extensions menu. **Ver texto preparado** previews the extracted text. **Tipo de documento** shows the detected document type when available. Choose **Analizar documento**. If the heading is ambiguous, classification takes place during that analysis. **Ver pasaje en la página** locates a unique match. Ask a follow-up in **Tu pregunta sobre este documento**.
+Open an article and select **Gabriel** from Chrome's Extensions menu. **Ver texto preparado** previews the extracted text. **Tipo de documento** shows the detected document type when available. Choose **Analizar documento**. If the heading is ambiguous, classification takes place during that analysis. **Ver pasaje en la página** locates a unique match. Ask a follow-up in **Tu pregunta**.
 
 For a repeatable test, open the included sample in Chrome. For local HTML files, enable **Allow access to file URLs** in the extension's Chrome details. Ask “How many Saturday visits were counted?” The source says 48. The interface and answers are in Spanish. [Original sample](submission/library-news.html) · [Spanish instructions](README.es.md)
 

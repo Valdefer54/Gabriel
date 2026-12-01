@@ -124,7 +124,7 @@ async function prepare() {
       const replies = pages.filter(section => section.page > 1).length;
       present({ kind: 'thread', tweetId: page.tweetId, title: page.title, pages, sections: page.sections,
         documentId: frame.documentId, partial: true,
-        info: `Respuestas con texto en esta lectura: ${replies}. ${pages[0].page === 1 ? '' : 'El tweet principal carece de texto legible. '}Puedes preguntar qué se dice en serio o qué frase parece una provocación.` });
+        info: `${replies === 1 ? '1 respuesta con texto.' : replies + ' respuestas con texto.'} ${pages[0].page === 1 ? '' : 'El tweet principal carece de texto legible. '}` });
     } else if (page?.kind === 'html' && page.text.trim()) {
       const text = compact(page.text);
       present({ kind: 'html', newsArticle: page.newsArticle, title: page.title || tab.title || 'Página abierta', pages: [{ page: null, text }],
@@ -183,7 +183,9 @@ function renderFindings() {
   if (!findings.length) $('findings').append(element('p', 'El análisis no identificó puntos que remarcar en el texto disponible.'));
   for (const finding of findings) {
     const card = document.createElement('article');
-    card.append(element('h3', finding.category ? finding.category + ' · ' + finding.title : finding.title), element('p', finding.detail));
+    const origin = source.sections && source.pages.find(page => page.page === finding.evidence[0]?.page)?.label;
+    if (finding.category) card.append(element('small', [finding.category, origin].filter(Boolean).join(' · ')));
+    card.append(element('h3', finding.title), element('p', finding.detail));
     appendEvidence(card, finding.evidence);
     const suggested = element('button', finding.question);
     suggested.className = 'suggestion';

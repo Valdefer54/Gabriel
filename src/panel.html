@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-<header><span class="mark" aria-hidden="true">¶</span><h1>Gabriel</h1></header>
+<header><h1>Gabriel</h1><span class="bookmark" aria-hidden="true"><span>¶</span></span></header>
 <main>
 <section aria-labelledby="source-title">
-<h2 id="source-title">Documento activo</h2>
+<h2 id="source-title" class="sr-only">Documento activo</h2>
 <p id="source" class="source">Leyendo la pestaña…</p>
 <p id="info" class="muted" role="status"></p>
 <label id="pick" hidden>Elegir una copia PDF<input id="file" type="file" accept="application/pdf,.pdf"></label>
@@ -31,7 +31,7 @@
 <p id="status" role="status"></p>
 <section id="results" hidden><h2>Puntos de lectura</h2><div id="findings"></div></section>
 <section id="chat" hidden><h2>Conversación</h2><div id="turns"></div>
-<form id="ask"><label for="question">Tu pregunta sobre este documento</label>
+<form id="ask"><label for="question">Tu pregunta</label>
 <textarea id="question" rows="2" maxlength="1200" placeholder="¿Qué debería aclarar?" required></textarea>
 <button id="send" class="primary">Preguntar</button></form>
 </section>
