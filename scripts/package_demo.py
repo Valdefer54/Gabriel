@@ -14,7 +14,7 @@ def add_tree(archive, directory, destination):
 
 def package():
     output_files = [
-        "README.md", "README.es.md", "LICENSE", ".gitignore", ".env.example",
+        "demo/index.html", "README.md", "README.es.md", "DEVELOPMENT.md", "LICENSE", ".gitignore", ".env.example",
         "package.json", "package-lock.json", "build.mjs", "context.test.mjs",
         "server/start.mjs", "server/http.mjs", "server/analysis.mjs",
         "server/analysis.test.mjs", ".github/workflows/verify.yml",
@@ -38,6 +38,7 @@ def package():
     with ZipFile(OUTPUT / "gabriel-test-build.zip", "w", ZIP_DEFLATED) as archive:
         for name in app_files:
             archive.write(ROOT / "dist" / name, "dist/" + name)
+        add_tree(archive, ROOT / "dist/zip", Path("dist/zip"))
         # Ship PDF.js runtime assets and their accompanying font and character map notices.
         for name in ["pdf.min.mjs", "pdf.worker.min.mjs", "LICENSE"]:
             archive.write(ROOT / "dist/pdf" / name, "dist/pdf/" + name)
@@ -46,7 +47,8 @@ def package():
         for name in ["server/start.mjs", "server/http.mjs", "server/analysis.mjs",
                      "src/manifest.json", "LICENSE"]:
             archive.write(ROOT / name, name)
-        archive.write(ROOT / ".env.example", "configuracion.txt")
+        archive.write(ROOT / "demo/index.html", "demo/index.html")
+        archive.write(ROOT / ".env.example", "configuration.txt")
         for name in ["JUDGES.txt", "library-news.html", "THIRD-PARTY.md"]:
             archive.write(ROOT / "submission" / name, name)
 

@@ -1,0 +1,89 @@
+/*
+ * Gabriel landing page: design tokens.
+ * Brand_Palette values are copied from src/panel.css (--ink, --muted, --line,
+ * --paper, --accent, --tint). --gb-emphasis is the one new token (Req 11.7).
+ * Component CSS must read colour, type, spacing and motion duration from here.
+ *
+ * Contrast ratios (WCAG 2.x relative luminance, computed for this file):
+ *   Text, required >= 4.5:1
+ *     --gb-ink      on --gb-paper   14.48:1
+ *     --gb-ink      on --gb-tint    12.84:1
+ *     --gb-muted    on --gb-paper    5.85:1
+ *     --gb-muted    on --gb-tint     5.19:1
+ *     --gb-accent   on --gb-paper   14.51:1
+ *     --gb-paper    on --gb-accent  14.51:1  (light text on dark surface)
+ *     --gb-emphasis on --gb-paper    6.16:1
+ *     --gb-emphasis on --gb-tint     5.46:1
+ *     --gb-emphasis on #ffffff       6.73:1
+ *   UI component boundaries, required >= 3:1
+ *     --gb-border-strong on --gb-paper  3.68:1
+ *     --gb-border-strong on --gb-tint   3.26:1
+ *     --gb-border-strong on #ffffff     4.02:1
+ *   --gb-line on --gb-paper is only 1.62:1. Use it for decorative dividers
+ *   only. Never use it as the sole boundary of a control or focus indicator.
+ */
+:root {
+  color-scheme: light;
+
+  /* Brand_Palette, from src/panel.css */
+  --gb-ink: #172335;
+  --gb-muted: #526074;
+  --gb-line: #bac4d0;
+  --gb-paper: #f3f5f8;
+  --gb-accent: #142337;
+  --gb-tint: #e3e8ef;
+
+  /* Emphasis accent, not in Brand_Palette (Req 11.7). Evidence marks, underlines, highlights. */
+  --gb-emphasis: #8a4b2b;
+
+  /* Control and focus boundaries, meets 3:1 on paper, tint and white. */
+  --gb-border-strong: #718096;
+
+  /* Font stacks: Georgia for display, system UI for body (matches panel.css). */
+  --gb-font-display: Georgia, 'Times New Roman', serif;
+  --gb-font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Modular type scale, ratio 1.25 from a 1rem body. Headline (size-5) is at
+     least 2x body: min 2.5rem / 1rem = 2.5. */
+  --gb-size-0: 0.85rem;
+  --gb-size-1: 1rem;
+  --gb-size-2: 1.25rem;
+  --gb-size-3: 1.75rem;
+  --gb-size-4: 2.5rem;
+  --gb-size-5: clamp(2.5rem, 6vw, 3.8rem);
+  --gb-size-6: clamp(3rem, 8vw, 5.5rem);      /* Scene 1 Display_Statement */
+  --gb-size-7: clamp(2.75rem, 6.5vw, 4.5rem); /* Scene 2-4 Display_Statement */
+
+  /* Fixed Brand_Mark size. The surface reuses --gb-accent (no new colour). */
+  --gb-brand-size: 2.5rem;    /* >= 48rem */
+  --gb-brand-size-sm: 2.25rem; /* < 48rem, incl. 320px */
+
+  /* Full_Viewport_Stage: bar height and the left space that clears the fixed
+     Brand_Mark (1rem inset + mark surface + gap + name, with margin). */
+  --gb-stage-bar-h: 3.5rem;
+  --gb-brand-clear: 12rem;
+
+  --gb-line-height-body: 1.6;
+  --gb-line-height-display: 1.15;
+
+  /* Spacing */
+  --gb-space-1: 0.5rem;
+  --gb-space-2: 1rem;
+  --gb-space-3: 1.5rem;
+  --gb-space-4: 2.5rem;
+  --gb-space-5: 4rem;
+
+  /* Motion durations, all within 150-700ms (Req 12.6). */
+  --gb-motion-fast: 200ms;
+  --gb-motion-base: 400ms;
+  --gb-motion-slow: 650ms;
+  --gb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gb-motion-fast: 0ms;
+    --gb-motion-base: 0ms;
+    --gb-motion-slow: 0ms;
+  }
+}

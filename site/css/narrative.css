@@ -1,0 +1,544 @@
+/*
+ * Gabriel landing page: Narrative layout, scenes and motion.
+ * Colour, type, spacing and motion durations come from css/tokens.css only.
+ * Reveal motion is gated by an `js` class on <html> (set by JS). Without it,
+ * every scene is plain, fully visible content.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--gb-space-5);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--gb-paper);
+  color: var(--gb-ink);
+  font-family: var(--gb-font-body);
+  font-size: var(--gb-size-1);
+  line-height: var(--gb-line-height-body);
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--gb-tint);
+  padding: 0 0.25em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Utilities ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gb-space-2);
+  top: var(--gb-space-2);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--gb-space-2);
+  background: var(--gb-accent);
+  color: var(--gb-paper);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- Focus (>= 3:1 on paper, tint and the dark surface) ---------- */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--gb-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--gb-paper);
+}
+
+.site-footer a:focus-visible {
+  box-shadow: 0 0 0 6px var(--gb-paper);
+}
+
+/* ---------- Links and buttons ---------- */
+
+a {
+  color: var(--gb-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gb-emphasis);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--gb-motion-fast) var(--gb-ease);
+}
+
+a:hover {
+  color: var(--gb-emphasis);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: var(--gb-space-1) var(--gb-space-3);
+  background: var(--gb-accent);
+  color: var(--gb-paper);
+  border: 2px solid var(--gb-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--gb-motion-fast) var(--gb-ease),
+    color var(--gb-motion-fast) var(--gb-ease);
+}
+
+.button:hover {
+  background: var(--gb-paper);
+  color: var(--gb-accent);
+}
+
+/* ---------- Fixed Brand_Mark and scene dots ---------- */
+
+.brand-mark {
+  position: fixed;
+  top: 0.25rem;
+  left: var(--gb-space-2);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--gb-space-1);
+  max-width: calc(100vw - 2 * var(--gb-space-2));
+}
+
+.brand-mark-surface {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  background: var(--gb-accent);
+  border: 1px solid var(--gb-paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+}
+
+.brand-mark-logo {
+  display: block;
+  width: var(--gb-brand-size-sm);
+  height: var(--gb-brand-size-sm);
+}
+
+.brand-mark-name {
+  padding: 0 var(--gb-space-1);
+  background: var(--gb-paper);
+  font-family: var(--gb-font-display);
+  font-size: var(--gb-size-2);
+  line-height: var(--gb-line-height-display);
+}
+
+@media (min-width: 48rem) {
+  .brand-mark-logo {
+    width: var(--gb-brand-size);
+    height: var(--gb-brand-size);
+  }
+}
+
+.scene-dots {
+  display: none;
+  position: fixed;
+  right: var(--gb-space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  flex-direction: column;
+  gap: var(--gb-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene-dots.is-hidden {
+  visibility: hidden;
+}
+.scene-dots li {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--gb-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color var(--gb-motion-fast) var(--gb-ease);
+}
+
+.scene-dots li[aria-current],
+.scene-dots li.is-current {
+  background: var(--gb-emphasis);
+  border-color: var(--gb-emphasis);
+}
+
+@media (min-width: 48rem) {
+  .scene-dots {
+    display: flex;
+  }
+}
+
+/* ---------- Scenes ---------- */
+
+main {
+  display: block;
+  /* Clears the fixed Brand_Mark (surface + margin). */
+  padding-top: calc(var(--gb-brand-size-sm) + var(--gb-space-4));
+}
+
+@media (min-width: 48rem) {
+  main {
+    padding-top: calc(var(--gb-brand-size) + var(--gb-space-4));
+  }
+}
+
+.scene {
+  display: block;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--gb-space-5) var(--gb-space-3);
+  min-width: 0;
+}
+
+.scene + .scene {
+  border-top: 1px solid var(--gb-line);
+}
+
+/* Body line length 45-75 characters for running text. */
+.scene p,
+.scene li,
+.scene dd,
+.scene dt {
+  max-width: 65ch;
+}
+
+.scene h1,
+.scene h2,
+.scene h3 {
+  font-family: var(--gb-font-display);
+  font-weight: 400;
+  line-height: var(--gb-line-height-display);
+  margin: 0 0 var(--gb-space-3);
+  text-wrap: balance;
+}
+
+.scene h3 {
+  font-size: var(--gb-size-2);
+  margin-top: var(--gb-space-4);
+  margin-bottom: var(--gb-space-1);
+}
+
+.scene p {
+  margin: 0 0 var(--gb-space-2);
+}
+
+.scene ul {
+  padding-left: var(--gb-space-3);
+  margin: 0 0 var(--gb-space-2);
+}
+
+.scene li + li {
+  margin-top: var(--gb-space-1);
+}
+
+/* Display statements: one dominant, full-width headline per chapter scene. */
+.scene .display {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 var(--gb-space-4);
+  font-size: var(--gb-size-7);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+#scene-problem .display {
+  font-size: var(--gb-size-6);
+}
+
+/* Scenes 1-4 read as full-viewport chapters. */
+#scene-problem,
+#scene-what,
+#scene-how,
+#scene-trust {
+  max-width: 96rem;
+  min-height: 80vh;
+  padding-top: var(--gb-space-5);
+  padding-bottom: var(--gb-space-5);
+}
+
+#scene-problem {
+  min-height: calc(100vh - var(--gb-brand-size) - var(--gb-space-4));
+}
+
+#scene-problem .lede {
+  max-width: 45ch;
+}
+
+.lede {
+  font-size: var(--gb-size-3);
+  line-height: 1.4;
+  color: var(--gb-ink);
+  margin-bottom: var(--gb-space-3);
+}
+
+/* Scene 2: a short rule above the statement replaces a side stripe. */
+#scene-what .display::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.5rem;
+  margin-bottom: var(--gb-space-3);
+  background: var(--gb-emphasis);
+}
+
+/* Scene 3: large step numerals carry the sequence. */
+.steps {
+  list-style: none;
+  counter-reset: gb-step;
+  margin: 0 0 var(--gb-space-3);
+  padding: 0;
+}
+
+.steps > li {
+  position: relative;
+  counter-increment: gb-step;
+  max-width: 65ch;
+  margin: 0;
+  padding: var(--gb-space-2) 0 var(--gb-space-2) var(--gb-space-5);
+  border-top: 1px solid var(--gb-line);
+}
+
+.steps > li + li {
+  margin-top: 0;
+}
+
+.steps > li::before {
+  content: counter(gb-step);
+  position: absolute;
+  left: 0;
+  top: var(--gb-space-1);
+  width: var(--gb-space-4);
+  font-family: var(--gb-font-display);
+  font-size: var(--gb-size-4);
+  line-height: 1;
+  color: var(--gb-emphasis);
+}
+
+/* Scene 4: roles as large typographic rows, not cards. */
+.roles {
+  margin: 0 0 var(--gb-space-4);
+}
+
+.roles dt {
+  max-width: none;
+  margin: var(--gb-space-3) 0 0;
+  padding-top: var(--gb-space-2);
+  border-top: 2px solid var(--gb-ink);
+  font-family: var(--gb-font-display);
+  font-size: var(--gb-size-3);
+  line-height: var(--gb-line-height-display);
+}
+
+.roles dd {
+  margin: var(--gb-space-1) 0 0;
+  color: var(--gb-ink);
+}
+
+/* Scene 5: simulator wrapper. The mock browser is the dominant element. */
+.honesty {
+  padding: var(--gb-space-2) var(--gb-space-3);
+  background: var(--gb-tint);
+  border-top: 0.25rem solid var(--gb-emphasis);
+  color: var(--gb-ink);
+}
+
+.simulator-root {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: var(--gb-space-3);
+}
+
+/* Scene 6: closing chapter */
+#scene-run {
+  min-height: calc(100vh - var(--gb-brand-size) - var(--gb-space-4));
+}
+#scene-run .lede {
+  max-width: 40ch;
+  font-size: var(--gb-size-4, var(--gb-size-3));
+  margin-bottom: var(--gb-space-4);
+}
+.button-large {
+  align-self: flex-start;
+  min-height: 3.5rem;
+  padding: var(--gb-space-2) var(--gb-space-4);
+  font-size: var(--gb-size-2, 1.25rem);
+}
+#scene-run .button-large {
+  width: fit-content;
+  max-width: 100%;
+  text-align: center;
+}
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: var(--gb-space-4) var(--gb-space-3);
+  background: var(--gb-accent);
+  color: var(--gb-paper);
+}
+
+.site-footer > * {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-title {
+  font-family: var(--gb-font-display);
+  font-size: var(--gb-size-3);
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: var(--gb-space-2);
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: var(--gb-space-3);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--gb-paper);
+  text-decoration-color: var(--gb-paper);
+}
+
+.site-footer a:hover {
+  color: var(--gb-paper);
+  text-decoration-thickness: 3px;
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--gb-paper);
+  box-shadow: 0 0 0 6px var(--gb-accent);
+}
+
+.footer-note {
+  max-width: 65ch;
+  margin-bottom: 0;
+  font-size: var(--gb-size-0);
+}
+
+/* ---------- Full-bleed simulator stage ---------- */
+html {
+  scroll-snap-type: y proximity;
+}
+#scene-simulator.scene-stage {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  scroll-snap-align: start;
+  scroll-margin-top: calc(-1 * var(--gb-space-5));
+}
+/* The stage must never be hidden by the reveal effect. */
+.js #scene-simulator.scene-stage > * {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+#scene-simulator.scene-stage > .simulator-root {
+  margin-top: 0;
+}
+#scene-simulator.scene-stage > .honesty {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: var(--gb-space-3);
+}
+/* ---------- Reveal motion (only when JS has marked <html class="js">) ---------- */
+
+.js .scene > * {
+  opacity: 0;
+  transform: translateY(var(--gb-space-3));
+  transition: opacity var(--gb-motion-slow) var(--gb-ease),
+    transform var(--gb-motion-slow) var(--gb-ease);
+}
+
+.js .scene.in-view > * {
+  opacity: 1;
+  transform: none;
+}
+
+.js .scene.in-view > :nth-child(2) { transition-delay: var(--gb-motion-fast); }
+.js .scene.in-view > :nth-child(3) { transition-delay: var(--gb-motion-base); }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .js .scene > *,
+  .js .scene.in-view > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+  }
+
+  a,
+  .button,
+  .scene-dots li {
+    transition: none;
+  }
+}
+
+/* ---------- Narrow screens (320px and up) ---------- */
+
+@media (max-width: 40rem) {
+  .scene {
+    padding-left: var(--gb-space-2);
+    padding-right: var(--gb-space-2);
+  }
+
+  .steps > li {
+    padding-left: var(--gb-space-4);
+  }
+
+  .steps > li::before {
+    width: var(--gb-space-3);
+    font-size: var(--gb-size-3);
+  }
+}

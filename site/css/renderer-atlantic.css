@@ -1,0 +1,586 @@
+/*
+ * Gabriel landing page: Atlantic Site_Renderer styles (simulation replica).
+ * Light page inside the Mock_Browser viewport. No fixed heights, no raster
+ * images, no remote url(). Works down to 280px wide without horizontal scroll.
+ *
+ * Classes (all prefixed gba-):
+ *   gba-page          root of the replica page
+ *   gba-masthead      top block holding wordmark and section nav
+ *   gba-wordmark      "The Atlantic" letter-spaced serif wordmark
+ *   gba-nav           row of non-functional section names
+ *   gba-nav-item      one section name
+ *   gba-nav-current   the current section (Podcasts)
+ *   gba-article       single-column article container
+ *   gba-head          section label, headline, dek and byline group
+ *   gba-section       section label above the headline
+ *   gba-headline      article headline
+ *   gba-dek           subtitle sentence
+ *   gba-byline        author and date row
+ *   gba-author        author text
+ *   gba-date          date text
+ *   gba-hero          abstract drawn hero block
+ *   gba-hero-svg      inline SVG inside the hero
+ *   gba-listen        listen module
+ *   gba-play          play button (decorative)
+ *   gba-play-svg      play icon SVG
+ *   gba-listen-info   label and progress column
+ *   gba-listen-label  listen text
+ *   gba-progress      static progress track
+ *   gba-progress-fill static progress fill
+ *   gba-body          article text element (the simulator paints text here)
+ *   gba-pager         continued control row
+ *   gba-pager-btn     pager button (also gba-pager-prev / gba-pager-next)
+ *   gba-pager-status  "Page 1 of 2" text
+ */
+.gba-page {
+  --gba-util-h: 40px;
+  --gba-player-h: 60px;
+  container-type: inline-size;
+  background: #fff;
+  color: #111;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+:where(.gba-page) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+:where(.gba-page) button:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 2px;
+}
+
+.gba-ctl-text { display: inline-block; }
+
+/* Utility bar */
+.gba-utility {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  height: var(--gba-util-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 clamp(12px, 3vw, 48px);
+  background: #111;
+  color: #f2f2f2;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+}
+
+.gba-utility-left,
+.gba-utility-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gba-util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #f2f2f2;
+}
+
+.gba-util-btn svg { width: 17px; height: 17px; }
+
+.gba-utility-note {
+  color: #9aa3ad;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.gba-subscribe {
+  background: #e7c46d;
+  color: #111;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 2px;
+}
+
+/* Masthead */
+.gba-masthead {
+  position: sticky;
+  top: var(--gba-util-h);
+  z-index: 5;
+  border-bottom: 1px solid #d9d9d9;
+  padding: 16px clamp(12px, 3vw, 48px) 0;
+  text-align: center;
+  background: #fff;
+}
+
+.gba-wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.6rem, 4.2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  padding-bottom: 14px;
+}
+
+.gba-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(14px, 2.4vw, 34px);
+  border-top: 1px solid #e4e4e4;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.gba-nav-item {
+  display: inline-block;
+  padding: 11px 0 9px;
+  color: #444;
+  border-bottom: 2px solid transparent;
+}
+
+.gba-nav-current {
+  color: #111;
+  font-weight: 600;
+  border-bottom-color: #111;
+}
+
+/* Layout: article column + related reading */
+.gba-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 26cqw, 380px);
+  gap: clamp(24px, 4cqw, 72px);
+  align-items: start;
+  padding: 0 clamp(12px, 3vw, 48px);
+}
+
+.gba-article {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 36px 0 48px;
+}
+
+.gba-sidebar {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 36px 0 48px 24px;
+  border-left: 1px solid #e4e4e4;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.gba-sidebar-title {
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a1f1f;
+}
+
+.gba-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gba-sidebar-item {
+  padding: 14px 0;
+  border-top: 1px solid #e4e4e4;
+}
+
+.gba-sidebar-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #777;
+}
+
+.gba-sidebar-link {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: #111;
+}
+
+.gba-sidebar-promo {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f4efe4;
+}
+
+.gba-sidebar-promo-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.gba-page .gba-sidebar-promo-text {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #444;
+}
+
+.gba-sidebar-promo-btn {
+  background: #111;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gba-head {
+  text-align: left;
+}
+
+.gba-section {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5a1f1f;
+  margin: 0 0 10px;
+}
+
+.gba-page .gba-headline {
+  margin: 0 0 14px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 4.6cqw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #111;
+}
+
+.gba-page .gba-dek {
+  margin: 0 0 16px;
+  font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+  line-height: 1.4;
+  color: #333;
+  text-wrap: pretty;
+}
+
+.gba-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #4a4a4a;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e4e4e4;
+  align-items: center;
+}
+
+.gba-share,
+.gba-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #222;
+}
+
+.gba-share:first-of-type { margin-left: auto; }
+.gba-share svg,
+.gba-save svg { width: 16px; height: 16px; }
+
+.gba-author {
+  font-weight: 600;
+  color: #222;
+}
+
+.gba-hero {
+  margin: 20px 0 0;
+  aspect-ratio: 16 / 7;
+  min-height: 90px;
+  max-height: 460px;
+  overflow: hidden;
+  background: #1d2b3a;
+}
+
+.gba-hero-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gba-listen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 26px;
+  padding: 12px 14px;
+  border: 1px solid #d9d9d9;
+  background: #fafafa;
+}
+
+.gba-play {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+}
+
+.gba-play-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gba-listen-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gba-listen-label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.gba-progress {
+  display: block;
+  height: 4px;
+  background: #d4d4d4;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gba-progress-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: #111;
+}
+
+.gba-body {
+  white-space: pre-wrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: #1a1a1a;
+  max-width: 46rem;
+  overflow-wrap: anywhere;
+}
+
+.gba-body ::selection,
+.gba-body::selection {
+  background: #f0e2c4;
+  color: #111;
+}
+
+.gba-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid #e4e4e4;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.85rem;
+}
+
+.gba-pager-btn {
+  font: inherit;
+  color: #111;
+  background: transparent;
+  border: 1px solid #718096;
+  border-radius: 2px;
+  padding: 6px 12px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.gba-pager-btn:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.gba-pager-btn:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 2px;
+}
+
+.gba-pager-btn:disabled {
+  color: #767676;
+  border-color: #d0d0d0;
+  cursor: default;
+}
+
+.gba-pager-status {
+  color: #555;
+}
+
+/* Sticky bottom stack: consent above the player */
+.gba-consent {
+  position: sticky;
+  bottom: var(--gba-player-h);
+  z-index: 4;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 12px clamp(12px, 3vw, 48px);
+  background: #f4efe4;
+  border-top: 1px solid #d8cdb4;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.85rem;
+  color: #222;
+}
+
+.gba-consent-text { margin: 0; flex: 1 1 18rem; line-height: 1.4; }
+.gba-consent-actions { display: flex; gap: 10px; }
+
+.gba-consent-btn {
+  padding: 7px 16px;
+  border: 1px solid #111;
+  font-weight: 600;
+}
+
+.gba-consent-accept { background: #111; color: #fff; }
+
+.gba-player {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  height: var(--gba-player-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 clamp(12px, 3vw, 48px);
+  background: #111;
+  color: #f2f2f2;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+}
+
+.gba-player-play,
+.gba-player-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #111;
+}
+
+.gba-player-play { background: #fff; border-radius: 50%; }
+.gba-player-share { color: #f2f2f2; }
+.gba-player-play svg,
+.gba-player-share svg { width: 18px; height: 18px; }
+
+.gba-player-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gba-player-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.gba-player-scrub {
+  display: block;
+  height: 4px;
+  background: #4a4f55;
+  border-radius: 2px;
+}
+
+.gba-player-scrub-fill {
+  display: block;
+  width: 3%;
+  height: 100%;
+  background: #e7c46d;
+  border-radius: 2px;
+}
+
+.gba-player-time { color: #b5bcc4; white-space: nowrap; }
+
+/* Footer */
+.gba-footer {
+  padding: 40px clamp(12px, 3vw, 48px) 32px;
+  background: #1a1a1a;
+  color: #cfcfcf;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.gba-footer-brand {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.gba-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gba-footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+.gba-footer-head {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.gba-footer-link { font-size: 0.85rem; color: #cfcfcf; }
+
+.gba-footer-legal {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #333;
+  font-size: 0.75rem;
+  color: #8f8f8f;
+}
+
+/* Narrow frames: container width, not viewport width */
+@container (max-width: 45rem) {
+  .gba-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .gba-sidebar { padding: 8px 0 32px; border-left: 0; border-top: 1px solid #e4e4e4; }
+  .gba-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gba-utility-note,
+  .gba-player-time,
+  .gba-ctl-text { display: none; }
+  .gba-body { font-size: 1.15rem; }
+}
+
+@media (max-width: 360px) {
+  .gba-masthead { padding: 10px 10px 0; }
+  .gba-nav { gap: 0 12px; font-size: 0.72rem; }
+  .gba-article { padding: 20px 0 28px; }
+  .gba-body { font-size: 1.1rem; }
+}

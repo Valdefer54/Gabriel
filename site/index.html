@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel: check the passage behind every claim</title>
+  <meta name="description" content="Gabriel is a desktop Chrome extension that shows the exact passage behind each finding, so a reader can check it. Try a simulation on fictional pages.">
+  <link rel="icon" type="image/png" href="../src/icons/gabriel-32.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/narrative.css">
+  <link rel="stylesheet" href="css/simulator.css">
+  <link rel="stylesheet" href="css/panel-mirror.css">
+  <link rel="stylesheet" href="css/renderer-atlantic.css">
+  <link rel="stylesheet" href="css/renderer-x.css">
+  <link rel="stylesheet" href="css/renderer-uber.css">
+  <script defer src="js/quote-verifier.js"></script>
+  <script defer src="js/fixtures.js"></script>
+  <script defer src="js/panel.js"></script>
+  <script defer src="js/renderer-atlantic.js"></script>
+  <script defer src="js/renderer-x.js"></script>
+  <script defer src="js/renderer-uber.js"></script>
+  <script defer src="js/narrative.js"></script>
+  <script defer src="js/live.js"></script>
+  <script defer src="js/simulator.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="brand-mark">
+    <span class="brand-mark-surface">
+      <img class="brand-mark-logo" src="../src/icons/gabriel-48.png" srcset="../src/icons/gabriel-48.png 1x, ../src/icons/gabriel-128.png 2x" width="48" height="48" alt="Gabriel">
+    </span>
+    <span class="brand-mark-name">Gabriel</span>
+  </div>
+  <ol class="scene-dots" aria-hidden="true">
+    <li data-scene-dot="scene-problem"></li>
+    <li data-scene-dot="scene-what"></li>
+    <li data-scene-dot="scene-how"></li>
+    <li data-scene-dot="scene-trust"></li>
+    <li data-scene-dot="scene-simulator"></li>
+    <li data-scene-dot="scene-run"></li>
+  </ol>
+
+  <main id="main">
+
+    <!-- Scene 1: the problem -->
+    <section class="scene" id="scene-problem" aria-labelledby="problem-title" data-scene="problem">
+      <h1 id="problem-title" class="display">A confident claim is easy to read. The passage behind it is hard to find.</h1>
+      <p class="lede">Gabriel is a desktop Chrome extension that gives every substantive finding a verbatim passage from the text you are reading, so you can check it yourself.</p>
+      <p><a class="button" href="#scene-simulator">Try the simulator</a></p>
+      <p>Articles, threads and long documents state numbers, make predictions and leave things out. A summary that cannot point to the words it relies on asks the reader to take it on trust. Gabriel is built for the reader who wants to see the words.</p>
+    </section>
+
+    <!-- Scene 2: what Gabriel does -->
+    <section class="scene" id="scene-what" aria-labelledby="what-title" data-scene="what">
+      <h2 id="what-title" class="display">Gabriel shows the passage, and you decide</h2>
+      <p>Open a page, then start an analysis or ask a question. Gabriel returns reading notes in English. Each note comes with a passage the reader can check, quoted in the language of the source, and a control to find that passage on the page.</p>
+      <h3>What it can read</h3>
+      <ul>
+        <li>Ordinary HTML pages.</li>
+        <li>Individual X posts with the replies that are visible on the page.</li>
+        <li>Uploaded PDF, DOCX, Markdown and TXT files.</li>
+      </ul>
+      <p>Scanned PDFs need a copy with selectable text. Gabriel consults no outside sources: it works only from the text it is given.</p>
+    </section>
+
+    <!-- Scene 3: how a reading works -->
+    <section class="scene" id="scene-how" aria-labelledby="how-title" data-scene="how">
+      <h2 id="how-title" class="display">How a reading works</h2>
+      <ol class="steps">
+        <li><strong>Extract.</strong> The extension collects the readable text of the open tab or the supplied file, with page or post numbers.</li>
+        <li><strong>Start.</strong> Nothing is sent until the reader chooses Start analysis or Ask.</li>
+        <li><strong>Propose.</strong> A local Node.js service on <code>127.0.0.1</code> sends the text to the model provider, DeepSeek, which proposes findings with quotations.</li>
+        <li><strong>Verify.</strong> The service checks every quotation against the page or post it claims. A finding with a quotation that is not there is rejected.</li>
+        <li><strong>Read.</strong> The panel shows the verified findings. "Show passage on page" takes the reader to the words.</li>
+      </ol>
+      <p>Data flow: open page or file, to the local service on <code>127.0.0.1</code>, to DeepSeek, and back through the same service, which validates the response before the panel displays it.</p>
+    </section>
+
+    <!-- Scene 4: trust model -->
+    <section class="scene" id="scene-trust" aria-labelledby="trust-title" data-scene="trust">
+      <h2 id="trust-title" class="display">The trust model: who does what</h2>
+      <dl class="roles">
+        <dt>The model proposes</dt>
+        <dd>It suggests findings and the quotations that support them.</dd>
+        <dt>The server verifies</dt>
+        <dd>It checks each quotation against its claimed page or post. Only whitespace is collapsed. Digits, punctuation, case, negation and language are left as they are.</dd>
+        <dt>The reader evaluates</dt>
+        <dd>The reader decides whether the passage supports the interpretation.</dd>
+      </dl>
+      <ul>
+        <li>Gabriel sends text to DeepSeek only after the reader chooses Start analysis or Ask.</li>
+        <li>A verified quotation proves that the words appear on the claimed page. It does not prove that the interpretation is correct.</li>
+        <li>Gabriel consults no outside sources. Scanned PDFs need a copy with selectable text.</li>
+        <li>Findings and answers are in English. Evidence quotations stay in the source language.</li>
+      </ul>
+    </section>
+
+    <!-- Scene 5: simulator -->
+    <section class="scene scene-stage" id="scene-simulator" aria-labelledby="simulator-title" data-scene="simulator">
+      <h2 id="simulator-title" class="visually-hidden">Try it: a simulation on fictional pages</h2>
+      <div id="simulator-root" class="simulator-root">
+        <noscript>
+          <p>The simulator needs JavaScript. Without it, the explanation above and below still applies: Gabriel quotes the passage, the server verifies it verbatim against the page, and the reader judges the interpretation.</p>
+        </noscript>
+      </div>
+      <p class="honesty" id="simulator-honesty">These pages are simulations. Pressing Start analysis sends the text of the simulated page to a server that runs the analysis. Nothing else is collected: no storage, no cookies, no analytics. The analysis runs on DeepSeek. The server checks each quotation verbatim against the page, and the reader judges the interpretation.</p>
+      <div id="simulator-status" class="visually-hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Scene 6: running Gabriel -->
+    <section class="scene" id="scene-run" aria-labelledby="run-title" data-scene="run">
+      <h2 id="run-title" class="display">Run the real Gabriel</h2>
+      <p class="lede">This page is a simulation made to show how Gabriel works. To use it for real, open the repository and install it in Google Chrome.</p>
+      <a class="button button-large" href="https://github.com/Valdefer54/Gabriel" target="_blank" rel="noopener">Open the GitHub repository</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <h2 class="footer-title">Documents</h2>
+    <ul>
+      <li><a href="../submission/JUDGES.txt">Judges' install guide</a></li>
+      <li><a href="../README.md">Repository README</a></li>
+      <li><a href="../DEVELOPMENT.md">Development guide</a></li>
+      <li><a href="../submission/THIRD-PARTY.md">Third-party notices</a></li>
+      <li><a href="../LICENSE">MIT license</a></li>
+      <li><a href="../submission/library-news.html">Fictional library story (live-test page)</a></li>
+    </ul>
+    <p class="footer-note">These pages are simulations. Pressing Start analysis sends the text of the simulated page to a server that runs the analysis. Nothing else is collected: no storage, no cookies, no analytics. Findings are checked verbatim against the page.</p>
+    <p class="footer-note trademark-note">Simulation. Not affiliated with The Atlantic, X or Uber.</p>
+  </footer>
+</body>
+</html>

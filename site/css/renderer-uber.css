@@ -1,0 +1,215 @@
+/*
+ * Gabriel landing page: Uber_Renderer styles (styled replica, no assets).
+ * Own palette on purpose: it imitates a third-party page, so it does not use
+ * Gabriel tokens. Contrast (WCAG 2.x):
+ *   #ffffff on #000000  21:1     #000000 on #ffffff     21:1
+ *   #545454 on #ffffff   7.4:1   #3c3c3c on #ffffff     11.6:1
+ *   #000000 on #eeeeee  18.1:1   #ffffff on #276ef1(none used for text)
+ *
+ * Classes:
+ *   gbu-page          root; container-sized, never overflows horizontally
+ *   gbu-header        black top bar        gbu-header-left  wordmark + nav group
+ *   gbu-wordmark      "Uber" bold text     gbu-nav / gbu-nav-item  inert nav
+ *   gbu-region        "ES · Colombia" text
+ *   gbu-main          white content area   gbu-breadcrumb  "Legal / Colombia"
+ *   gbu-title         H1                   gbu-updated     last-updated line
+ *   gbu-layout        two-column grid (one column under 560px)
+ *   gbu-toc           contents nav         gbu-toc-title / gbu-toc-list /
+ *   gbu-toc-entry / gbu-toc-item (button; aria-current="true" = active)
+ *   gbu-article       legal column         gbu-body  shared text (pre-wrap,
+ *                     contains only page text)
+ *   gbu-pager / gbu-pager-button / gbu-pager-status  Anterior / Siguiente
+ */
+.gbu-page {
+  container-type: inline-size;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background: #fff;
+  color: #000;
+  font-family: system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.gbu-page *, .gbu-page *::before, .gbu-page *::after { box-sizing: inherit; }
+
+/* Top bar: sticky inside the replica viewport */
+.gbu-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #000;
+  color: #fff;
+}
+.gbu-header-left, .gbu-header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; min-width: 0; }
+.gbu-header-right { gap: 0.5rem 0.75rem; }
+.gbu-wordmark { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: #fff; }
+.gbu-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.25rem; margin: 0; padding: 0; list-style: none; }
+.gbu-nav-link, .gbu-locale, .gbu-signin, .gbu-signup {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  min-height: 2.5rem; padding: 0.25rem 0.875rem;
+  border: 0; border-radius: 2rem; background: transparent; color: #fff;
+  font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer;
+}
+.gbu-nav-link:hover, .gbu-locale:hover, .gbu-signin:hover { background: #333; }
+.gbu-nav-active { background: #333; }
+.gbu-signup { background: #fff; color: #000; font-weight: 600; }
+.gbu-signup:hover { background: #e2e2e2; }
+.gbu-topbar button:focus-visible, .gbu-footer button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Content: fills the replica width */
+.gbu-main { padding: 1.25rem 2rem 3rem; width: 100%; }
+.gbu-breadcrumb { margin: 0 0 1.25rem; font-size: 0.875rem; color: #545454; }
+.gbu-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; margin: 0; padding: 0; list-style: none; }
+.gbu-crumb { display: inline-flex; align-items: center; gap: 0.25rem; }
+.gbu-crumb-link { padding: 0.25rem 0.375rem; border: 0; background: transparent; color: #3c3c3c; font: inherit; cursor: pointer; text-decoration: underline; }
+.gbu-crumb-link:hover { color: #000; }
+.gbu-crumb-link:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.gbu-crumb-current { color: #000; font-weight: 600; padding: 0.25rem 0.375rem; }
+.gbu-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #000;
+}
+.gbu-updated { margin: 0 0 2rem; font-size: 0.875rem; color: #545454; }
+
+.gbu-layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2rem 4rem; align-items: start; }
+
+/* Table of contents */
+.gbu-toc { position: sticky; top: 4.75rem; min-width: 0; padding-right: 1rem; border-right: 1px solid #e2e2e2; }
+.gbu-toc-title { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 700; color: #000; }
+.gbu-toc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.125rem; }
+.gbu-toc-item {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #3c3c3c;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.gbu-toc-item:hover { background: #eee; color: #000; }
+.gbu-toc-item[aria-current='true'] { background: #eee; color: #000; font-weight: 700; }
+.gbu-toc-item:focus-visible, .gbu-pager-button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+
+/* Legal text */
+.gbu-article { min-width: 0; }
+.gbu-body {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #000;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.gbu-body ::selection, .gbu-body::selection { background: #000; color: #fff; }
+
+/* Pager */
+.gbu-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #000;
+}
+.gbu-pager-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gbu-pager-button:hover:not(:disabled) { background: #3c3c3c; }
+.gbu-pager-button:disabled { background: #eee; color: #545454; cursor: not-allowed; }
+.gbu-pager-status { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 0.875rem; color: #545454; }
+
+/* Footer */
+.gbu-footer { padding: 2.5rem 2rem 1.5rem; background: #000; color: #fff; }
+.gbu-footer-wordmark { display: block; margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.gbu-footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.gbu-footer-title { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 700; color: #fff; }
+.gbu-footer-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+.gbu-footer-link, .gbu-footer-locale {
+  display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; padding: 0.125rem 0;
+  border: 0; background: transparent; color: #e2e2e2; font: inherit; font-size: 0.9375rem; text-align: left; cursor: pointer;
+}
+.gbu-footer-link:hover, .gbu-footer-locale:hover { color: #fff; text-decoration: underline; }
+.gbu-footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #545454; }
+.gbu-footer-note { font-size: 0.8125rem; color: #cfcfcf; }
+
+/* Cookie banner: sticks to the bottom of the replica viewport */
+.gbu-cookie {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+  padding: 1rem 2rem;
+  background: #fff; color: #000;
+  border-top: 1px solid #000;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.12);
+}
+.gbu-cookie-text { margin: 0; flex: 1 1 18rem; font-size: 0.9375rem; }
+.gbu-cookie-actions { display: flex; gap: 0.5rem; }
+.gbu-cookie-manage, .gbu-cookie-accept {
+  min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 2px solid #000; border-radius: 0.5rem;
+  background: #fff; color: #000; font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+}
+.gbu-cookie-accept { background: #000; color: #fff; }
+.gbu-cookie button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+
+/* Frame-relative: container width, not viewport width. */
+@container (max-width: 56rem) {
+  .gbu-layout { gap: 2rem; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  .gbu-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 35rem) {
+  .gbu-topbar { padding: 0.625rem 1rem; }
+  .gbu-main { padding: 1.25rem 1rem 2rem; }
+  .gbu-footer { padding: 2rem 1rem 1.25rem; }
+  .gbu-cookie { padding: 0.75rem 1rem; }
+  .gbu-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .gbu-toc { position: static; padding-right: 0; border-right: 0; }
+  .gbu-toc-list { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+  .gbu-toc-item { width: auto; max-width: 100%; border: 1px solid #000; border-radius: 1.5rem; }
+  .gbu-toc-item[aria-current='true'] { background: #000; color: #fff; }
+  .gbu-footer-cols { grid-template-columns: minmax(0, 1fr); }
+  .gbu-nav { display: none; }
+  .gbu-locale span { display: none; }
+}
+
+/* Isolation from landing-page prose rules (.scene h1/h2/p/ul/li, specificity 0,1,1). */
+.gbu-page :is(h1, h2, p, ul, ol, li) { max-width: none; font-family: inherit; text-wrap: auto; }
+.gbu-page :is(ul, ol) { padding: 0; margin: 0; list-style: none; }
+.gbu-page li + li { margin-top: 0; }
+.gbu-page :is(h1, h2) { font-weight: 700; line-height: 1.15; }
+.gbu-page h1.gbu-title { margin: 0 0 0.75rem; text-wrap: balance; }
+.gbu-page .gbu-footer-title { margin: 0 0 0.75rem; font-size: 1rem; line-height: 1.3; color: #fff; }
+.gbu-page .gbu-updated, .gbu-page .gbu-cookie-text { margin: 0; }
+.gbu-page .gbu-updated { margin-bottom: 2rem; }
+.gbu-page .gbu-body { max-width: 75ch; }
+.gbu-page .gbu-nav { align-items: center; }
+.gbu-page .gbu-nav-item { display: flex; align-items: center; }

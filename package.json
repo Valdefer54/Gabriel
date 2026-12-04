@@ -5,9 +5,14 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node --env-file-if-exists=.env server/start.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "render-check": "node scripts/render-check.mjs",
+    "render-check-site": "node scripts/render-check-site.mjs",
+    "live-check": "node --env-file-if-exists=.env scripts/live-check.mjs",
+    "demo": "node --env-file-if-exists=.env scripts/demo-server.mjs"
   },
   "dependencies": {
+    "fflate": "^0.8.2",
     "pdfjs-dist": "6.5.438"
   }
 }

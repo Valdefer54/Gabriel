@@ -1,41 +1,68 @@
-:root { color-scheme: light; --ink:#172335; --muted:#526074; --line:#bac4d0; --paper:#f3f5f8; --accent:#142337; --tint:#e3e8ef; font: 15px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+/*
+ * Design system (Operate mode: calm, restrained, one dark accent).
+ *
+ * Color tokens
+ *   --ink #172335 text; --muted #526074 secondary text, counts, positions;
+ *   --line #bac4d0 dividers and the card edge (decorative only);
+ *   --line-strong #7a889b control boundary (textarea), 3:1 on --surface and --paper;
+ *   --paper #f3f5f8 panel ground; --surface #ffffff card and field fill;
+ *   --accent #142337 primary button, arrow icons, toggle text, focus ring;
+ *   --tint #e3e8ef hover and selection ground.
+ * Type scale (px): 12 meta (count, position, category), 14 body and labels,
+ *   16 finding title (Georgia), 22 page title while results show (Georgia),
+ *   36 state title (Georgia, start, empty and loading). Sans for UI, Georgia for titles and quotes.
+ * Spacing (4 px scale): --space-1 4, --space-2 8, --space-3 12, --space-4 16, --space-6 24.
+ * Radii: --radius-card 8, --radius-control 6.
+ * Elevation: --shadow-card (soft, offset and blur), --shadow-expanded. No hard offsets, no blur glass.
+ * Focus ring: 2px solid --accent, offset 2px; offset -2px inside clipped containers.
+ * States: arrows are default, hover (--tint), active (#d3dbe6), focus-visible, disabled (40% icon).
+ *   Toggle text reads Show more or Show less (set by script), styled the same in both states.
+ * Fit tokens used by the layout rules: --k fixed chrome height, --card-h card height,
+ *   --row-h label row plus card, --detail-lines clamp of the finding detail.
+ * Motion: 120 ms hover, 150 ms slide fade, all removed under prefers-reduced-motion.
+ */
+:root { color-scheme:light; --ink:#172335; --muted:#526074; --line:#bac4d0; --line-strong:#7a889b; --paper:#f3f5f8; --surface:#ffffff; --accent:#142337; --tint:#e3e8ef;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --radius-card:8px; --radius-control:6px;
+  --shadow-card:0 1px 2px rgb(23 35 53 / .10), 0 2px 6px rgb(23 35 53 / .06); --shadow-expanded:0 4px 12px rgb(23 35 53 / .16);
+  --gutter:clamp(12px,3.5vw,32px); --k:324px; --card-h:clamp(92px, calc((100dvh - var(--k)) / 3), 128px); --row-h:calc(24px + var(--card-h)); --detail-lines:2;
+  font:14px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
 * { box-sizing:border-box }
 body { margin:0; overflow-wrap:anywhere }
-header, main { max-width:42rem; margin:auto; padding-inline:clamp(18px,5vw,32px) }
+header, main { max-width:42rem; margin:auto; padding-inline:var(--gutter) }
 header { position:relative; background:var(--accent); color:var(--paper); padding-block:12px 15px; border-bottom:3px double var(--paper) }
 header { display:flex; align-items:center; gap:12px }
 main { padding-block:17px 30px }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-h1,h2,.source,h3 { font-family:Georgia,serif; line-height:1.12; text-wrap:balance }
+h1,h3 { font-family:Georgia,serif; line-height:1.12; text-wrap:balance }
+h2 { text-wrap:balance }
 h1 { font-size:36px; font-weight:normal; letter-spacing:-.035em; margin:0 }
-h2 { font-size:26px; margin:24px 0 10px; letter-spacing:-.025em }
-.source { font-size:27px; margin:0; font-weight:600 }
+h2 { font-size:14px; line-height:20px; font-weight:650; margin:0 }
 #info { margin:5px 0 }
-small,.muted { display:block; color:var(--muted); font-size:13px }
-pre { white-space:pre-wrap; font:inherit; max-height:220px; overflow:auto; margin:0 }
+small,.muted { display:block; color:var(--muted); font-size:12px; line-height:16px }
+pre { white-space:pre-wrap; font:inherit; margin:0 }
 summary,.quote-link,.suggestion { color:var(--accent); cursor:pointer }
 summary { padding:10px 0 }
-label { font-size:14px; font-weight:600 }
-#analysis { margin:8px calc(-1 * clamp(18px,5vw,32px)) 0; padding:14px clamp(18px,5vw,32px); background:var(--tint); border-block:1px solid var(--line) }
-select { display:block; width:100%; min-height:44px; margin:6px 0 12px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--ink) }
+label { font-size:14px; line-height:18px; font-weight:600 }
+#analysis { margin:8px calc(-1 * var(--gutter)) 0; padding:14px var(--gutter); background:var(--tint); border-block:1px solid var(--line) }
+select { display:block; width:100%; min-height:44px; margin:6px 0 12px; padding:6px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-control); background:var(--surface); color:var(--ink) }
 :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+::selection { background:var(--tint); color:var(--ink) }
+textarea, input { caret-color:var(--accent); accent-color:var(--accent) }
 button,input,textarea,select { font:inherit }
 button { cursor:pointer; min-height:44px }
-.primary { width:100%; background:var(--accent); color:white; border:0; padding:9px 14px; border-radius:6px; font-weight:650 }
+.primary { width:100%; background:var(--accent); color:white; border:0; padding:9px 14px; border-radius:var(--radius-control); font-weight:650 }
 .primary:hover { filter:brightness(.9) }
 .primary:disabled { opacity:.55; cursor:default }
 small { margin-top:8px }
 #status:empty, #info:empty { display:none }
-#status { font-size:13px; color:var(--muted); margin:10px 0 }
+#status { text-align:center; font-size:12px; line-height:16px; color:var(--muted); margin:0 0 var(--space-2) }
 section article { border-top:1px solid var(--line); padding:13px 0 6px }
-#findings article:first-child { border-top:2px solid var(--ink) }
-#findings article > small { color:var(--accent); font-weight:650; margin:0 0 5px }
-h3 { font-size:22px; margin:5px 0 }
+h3 { font-size:16px; line-height:20px; margin:5px 0 }
 article p { margin:7px 0 }
-blockquote { margin:10px 0 2px; padding:4px 12px; border-left:3px solid #718198; font:16px/1.45 Georgia,serif }
+blockquote { margin:10px 0 2px; padding:4px 12px; border-left:3px solid #718198; font:14px/20px Georgia,serif }
 .quote-link,.suggestion { display:block; border:0; background:transparent; text-align:left; padding:5px 0; text-decoration:underline; text-underline-offset:3px }
 #ask { margin:16px 0 }
-textarea { width:100%; margin:5px 0; padding:8px; border:1px solid var(--line); border-radius:5px; background:white; resize:vertical }
+textarea { width:100%; min-height:44px; margin:4px 0; padding:8px; border:1px solid var(--line-strong); border-radius:var(--radius-card); background:var(--surface); line-height:18px; resize:none }
 input[type=file] { display:block; max-width:100%; margin:8px 0 }
 
 #loading { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; padding:20px; color:#f3f5f8; background:radial-gradient(ellipse at 50% 42%,#2b3c52,#101b2b 70%) }
@@ -49,3 +76,119 @@ input[type=file] { display:block; max-width:100%; margin:8px 0 }
 #phrase { font:clamp(23px,7vw,32px)/1.15 Georgia,serif; margin:0; min-height:2.3em; text-wrap:balance }
 @keyframes orbit { to { transform:rotate(1turn) } }
 @media (prefers-reduced-motion:reduce) { .orbit::before,.orbit::after { animation:none } }
+body { min-height:100dvh; display:flex; flex-direction:column }
+main { flex:1; width:100%; display:flex; flex-direction:column; justify-content:center }
+.intro, footer { text-align:center }
+#analysis { margin:20px 0 0; padding:0; background:none; border:0 }
+#analyze { width:auto; padding-inline:24px }
+main:has(#results:not([hidden])) { justify-content:flex-start }
+footer { padding:12px 16px }
+#pick { position:relative; display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px; min-height:44px; font-size:12px; line-height:16px; cursor:pointer; color:var(--muted) }
+#pick span { font-weight:400 }
+#pick:focus-within { outline:2px solid var(--accent); outline-offset:2px }
+
+/*
+ * Class names panel.js must use (ids come from panel.html):
+ *   .carousel.is-expanded   the one expanded carousel; its toggle reads Show less
+ *   .slide.expanded-scroll  added only while an expanded Slide overflows; removed on collapse
+ *   .show-more              Show more button of a conversation turn (set aria-expanded in JS)
+ *   #turns-region.scrolls   added once there is at least one turn
+ *   Cards not shown: use the hidden attribute (or aria-hidden + inert); [hidden] is honored below.
+ */
+[hidden] { display:none !important }
+#carousels { flex:none; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(3,var(--row-h)); row-gap:var(--space-2) }
+.carousel { display:flex; flex-direction:column; grid-column:1; min-width:0; min-height:0 }
+.carousel:nth-child(1) { grid-row:1 }
+.carousel:nth-child(2) { grid-row:2 }
+.carousel:nth-child(3) { grid-row:3 }
+.carousel.is-expanded { grid-row:1 / 4; position:relative; z-index:1; background:var(--paper); box-shadow:var(--shadow-expanded); border-radius:var(--radius-card) }
+.carousel.is-expanded .carousel-card { grid-template-rows:minmax(0,1fr); height:auto; flex:1 1 auto; min-height:0 }
+.carousel.is-expanded .slide { padding-inline:var(--space-1) }
+#ask label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+textarea { height:44px }
+.carousel-head { display:flex; align-items:center; gap:var(--space-2); height:20px; margin:0 0 var(--space-1) }
+.carousel-label { display:flex; align-items:center; gap:var(--space-1); flex:1 1 auto; min-width:0; color:var(--ink) }
+.carousel-label .glyph { flex:none; color:var(--muted) }
+.carousel-count { margin-left:var(--space-1); color:var(--muted); font-size:12px; line-height:16px; font-weight:400; font-variant-numeric:tabular-nums }
+.carousel-position { flex:none; color:var(--muted); font-size:12px; line-height:16px; text-align:right; font-variant-numeric:tabular-nums }
+.carousel-more { flex:none; min-width:32px; min-height:32px; margin-block:-6px; padding:0 var(--space-2); border:0; border-radius:var(--radius-control); background:transparent; color:var(--accent); font-size:14px; line-height:20px; font-weight:600; text-decoration:underline; text-underline-offset:3px; transition:background-color 120ms ease-out }
+.carousel-more:hover { background:var(--tint) }
+.carousel-more:active { background:#d3dbe6 }
+.carousel-card { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; height:var(--card-h); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card); box-shadow:var(--shadow-card); overflow:hidden }
+.carousel-arrow { display:grid; place-items:center; align-self:center; width:44px; height:44px; min-height:44px; padding:0; border:0; border-radius:var(--radius-control); background:transparent; color:var(--accent); transition:background-color 120ms ease-out }
+.carousel-arrow:hover { background:var(--tint) }
+.carousel-arrow:active { background:#d3dbe6 }
+.carousel-arrow:disabled { color:var(--accent); opacity:.4; cursor:default; background:transparent }
+.carousel-arrow svg { display:block; pointer-events:none }
+.slide { min-width:0; padding:var(--space-2) 0; overflow:hidden; text-wrap:pretty }
+.slide.expanded-scroll { overflow-y:auto }
+.carousel article { border:0; padding:0; animation:slide-in 150ms ease-out }
+.card-head { margin:0; font:600 16px/20px Georgia,serif; color:var(--ink); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; text-wrap:pretty }
+.card-head h3 { display:inline; margin:0; font:inherit; letter-spacing:0 }
+.card-head .cat { font:400 12px/16px system-ui,sans-serif; color:var(--muted) }
+.detail { margin:var(--space-1) 0 0; font-size:14px; line-height:18px; color:var(--ink); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:var(--detail-lines); line-clamp:var(--detail-lines); overflow:hidden; text-wrap:pretty }
+.empty-note { display:grid; place-items:center; height:100%; margin:0; padding:0 var(--space-2); color:var(--muted); text-align:center }
+.carousel:not(.is-expanded) .evidence, .carousel:not(.is-expanded) .suggestion { display:none }
+.carousel.is-expanded .card-head, .carousel.is-expanded .detail { display:block; overflow:visible; -webkit-line-clamp:unset; line-clamp:unset }
+.carousel.is-expanded .evidence { margin:var(--space-1) 0 0 }
+.carousel.is-expanded .suggestion { min-height:32px; margin:var(--space-1) 0 0; padding:var(--space-1) 0; font-size:14px; line-height:18px }
+.evidence summary { padding:var(--space-1) 0; min-height:32px }
+.show-more { display:inline-block; min-width:44px; min-height:44px; padding:6px 4px; border:0; background:transparent; color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-weight:600 }
+.show-more:focus-visible, .carousel-more:focus-visible { outline-offset:2px }
+.carousel-arrow:focus-visible, .slide:focus-visible, #turns-region:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+main:has(#results:not([hidden])) #source { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; margin:0 0 var(--space-1); font-size:22px; line-height:26px; font-weight:600; letter-spacing:-.02em; text-wrap:balance }
+#empty-findings { margin:10px 0; color:var(--muted) }
+#chat { margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px solid var(--line) }
+#chat h2 { margin:0 0 var(--space-1) }
+#friendly { margin:10px 0; padding:12px 14px; border:1px solid var(--accent); border-radius:var(--radius-card); background:var(--tint); color:var(--ink); text-align:left }
+#friendly p { margin:0 0 8px }
+#friendly button { min-height:44px; padding:6px 14px; background:var(--surface); color:var(--accent); border:1px solid var(--accent); border-radius:var(--radius-control); font-weight:600 }
+#friendly button:hover { background:var(--tint) }
+#turns-region { min-height:0; border-radius:4px }
+#turns-region.scrolls { overflow-y:auto; flex:1 1 0; max-height:40dvh }
+#turns-region.scrolls, .slide.expanded-scroll { scrollbar-color:var(--line-strong) transparent; scrollbar-width:thin }
+@keyframes slide-in { from { opacity:0 } to { opacity:1 } }
+
+/* Short band: the title keeps to one line (full text stays in the title attribute and the DOM). */
+@media (min-width:360px) and (min-height:600px) and (max-height:659px) {
+  main:has(#results:not([hidden])) #source { -webkit-line-clamp:1; line-clamp:1 }
+}
+
+/* Tall band: from 660px of height the fixed chrome grows (visible question label, taller field). */
+@media (min-height:660px) {
+  :root { --k:364px; --detail-lines:3 }
+  #ask label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; white-space:normal }
+  textarea { height:56px }
+}
+
+@media (min-width:360px) and (min-height:600px) {
+  html, body { height:100dvh; overflow:hidden }
+  body { min-height:0 }
+  main { flex:1 1 auto; min-height:0; padding-block:8px 4px }
+  main:has(#results:not([hidden])) { overflow:hidden }
+  #results, #chat { min-height:0 }
+  #results { flex:0 1 auto; display:flex; flex-direction:column; overflow:hidden }
+  #chat { flex:1 1 auto; display:flex; flex-direction:column }
+  #chat:not([hidden]) { display:flex }
+  #turns-region.scrolls { flex:1 1 0; min-height:96px; max-height:none }
+  :root:has(#turns-region.scrolls) { --card-h:92px }
+  #ask { margin:4px 0 0 }
+  textarea { margin:0 0 var(--space-2) }
+  #chat { margin-top:var(--space-1) }
+  #chat h2 { margin:0 }
+  footer { padding:0 16px }
+  #pick { min-height:36px }
+  h1 { margin-bottom:var(--space-1) }
+}
+
+/* Page-scroll release: with turns on a short viewport, the page scrolls instead of squeezing the cards. */
+@media (min-width:360px) and (min-height:600px) and (max-height:699px) {
+  :root:has(#turns-region.scrolls), :root:has(#turns-region.scrolls) body { height:auto; min-height:100dvh; overflow:visible }
+  :root:has(#turns-region.scrolls) main:has(#results:not([hidden])) { overflow:visible }
+  #results { overflow:visible }
+  #turns-region.scrolls { flex:0 0 auto; min-height:96px; max-height:40dvh }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .slide, .slide *, .carousel article, .carousel-arrow, .carousel-more, .show-more, #turns-region { transition:none !important; animation:none !important; scroll-behavior:auto !important }
+}

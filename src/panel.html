@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,35 +14,100 @@
     <p id="phrase"></p>
   </div>
 </dialog>
-<header><img src="icons/gabriel.svg" width="40" height="40" alt=""><h1>Gabriel</h1></header>
 <main>
-<section aria-labelledby="source-title">
-<h2 id="source-title" class="sr-only">Documento activo</h2>
-<p id="source" class="source">Leyendo la pestaña…</p>
-<p id="info" class="muted" role="status"></p>
-<label id="pick" hidden>Elegir una copia PDF<input id="file" type="file" accept="application/pdf,.pdf"></label>
-<details id="extracted" hidden><summary>Ver texto preparado</summary><pre id="preview"></pre></details>
-</section>
-<form id="analysis">
-<label for="mode">Tipo de documento</label>
-<select id="mode" name="mode">
-<option value="auto">Detectar automáticamente</option>
-<option value="noticia">Noticia</option>
-<option value="tweet">Tweet de X</option>
-<option value="contrato">Contrato</option>
-<option value="terminos">Términos y condiciones</option>
-</select>
-<button id="analyze" class="primary" disabled>Analizar documento</button>
-<small>Analizar o preguntar envía el texto a DeepSeek.</small>
+<div class="intro">
+<h1 id="source" aria-live="polite">Reading this tab…</h1>
+<form id="analysis" hidden>
+<button id="analyze" class="primary">Start analysis</button>
 </form>
+<p id="info" class="muted" role="status"></p>
+<div id="friendly" hidden>
+<p id="friendly-text"></p>
+<button id="analyze-anyway" type="button">Analyze this page anyway</button>
+</div>
+</div>
 <p id="status" role="status"></p>
-<section id="results" hidden><h2>Puntos de lectura</h2><div id="findings"></div></section>
-<section id="chat" hidden><h2>Conversación</h2><div id="turns"></div>
-<form id="ask"><label for="question">Tu pregunta</label>
-<textarea id="question" rows="2" maxlength="1200" placeholder="¿Qué debería aclarar?" required></textarea>
-<button id="send" class="primary">Preguntar</button></form>
+<!--
+Id scheme for the stacked carousels (wired by panel.js). Keys: fallacies | biases | other,
+shown in that order (Possible fallacies, Possible biases, Other points).
+  carousels          container of the three carousels
+  carousel-<key>     <section role="group" aria-roledescription="carousel">
+  label-<key>        h2 label (glyph, label text, count)
+  count-<key>        number of findings in the section
+  more-<key>         Show more / Show less toggle (aria-expanded, aria-controls slide-<key>)
+  position-<key>     visible "N / M" (aria-hidden)
+  position-text-<key> sr-only "Finding N of M"
+  prev-<key>, next-<key>  arrow buttons
+  slide-<key>        container of the finding cards
+Shared ids: results, empty-findings, carousel-live (single polite live region),
+friendly / friendly-text / analyze-anyway, chat, turns-region, turns.
+-->
+<section id="results" hidden>
+<p id="empty-findings" hidden>Gabriel found no concrete points to flag in this text.</p>
+<div id="carousels">
+<section id="carousel-fallacies" class="carousel" role="group" aria-roledescription="carousel" aria-labelledby="label-fallacies" aria-describedby="position-text-fallacies">
+<div class="carousel-head">
+<h2 id="label-fallacies" class="carousel-label">
+<svg class="glyph" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14v-4M8 10L4 7M8 10l4-3M4 4V2M12 4V2"/></svg>
+<span>Possible fallacies</span>
+<span id="count-fallacies" class="carousel-count">0</span>
+</h2>
+<button id="more-fallacies" class="carousel-more" type="button" aria-expanded="false" aria-controls="slide-fallacies" hidden>Show more</button>
+<span id="position-fallacies" class="carousel-position" aria-hidden="true"></span>
+<span id="position-text-fallacies" class="sr-only"></span>
+</div>
+<div class="carousel-card">
+<button id="prev-fallacies" class="carousel-arrow" type="button" aria-label="Previous finding in Possible fallacies"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+<div id="slide-fallacies" class="slide"></div>
+<button id="next-fallacies" class="carousel-arrow" type="button" aria-label="Next finding in Possible fallacies"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+</div>
+</section>
+<section id="carousel-biases" class="carousel" role="group" aria-roledescription="carousel" aria-labelledby="label-biases" aria-describedby="position-text-biases">
+<div class="carousel-head">
+<h2 id="label-biases" class="carousel-label">
+<svg class="glyph" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V4M5 14h6M3 7l10-3.5"/></svg>
+<span>Possible biases</span>
+<span id="count-biases" class="carousel-count">0</span>
+</h2>
+<button id="more-biases" class="carousel-more" type="button" aria-expanded="false" aria-controls="slide-biases" hidden>Show more</button>
+<span id="position-biases" class="carousel-position" aria-hidden="true"></span>
+<span id="position-text-biases" class="sr-only"></span>
+</div>
+<div class="carousel-card">
+<button id="prev-biases" class="carousel-arrow" type="button" aria-label="Previous finding in Possible biases"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+<div id="slide-biases" class="slide"></div>
+<button id="next-biases" class="carousel-arrow" type="button" aria-label="Next finding in Possible biases"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+</div>
+</section>
+<section id="carousel-other" class="carousel" role="group" aria-roledescription="carousel" aria-labelledby="label-other" aria-describedby="position-text-other">
+<div class="carousel-head">
+<h2 id="label-other" class="carousel-label">
+<svg class="glyph" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.5v3"/></svg>
+<span>Other points</span>
+<span id="count-other" class="carousel-count">0</span>
+</h2>
+<button id="more-other" class="carousel-more" type="button" aria-expanded="false" aria-controls="slide-other" hidden>Show more</button>
+<span id="position-other" class="carousel-position" aria-hidden="true"></span>
+<span id="position-text-other" class="sr-only"></span>
+</div>
+<div class="carousel-card">
+<button id="prev-other" class="carousel-arrow" type="button" aria-label="Previous finding in Other points"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+<div id="slide-other" class="slide"></div>
+<button id="next-other" class="carousel-arrow" type="button" aria-label="Next finding in Other points"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+</div>
+</section>
+</div>
+<div id="carousel-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</section>
+<section id="chat" hidden><h2>Conversation</h2>
+<div id="turns-region" role="region" aria-label="Conversation" tabindex="0"><div id="turns"></div></div>
+<form id="ask"><label for="question">Your question</label>
+<textarea id="question" rows="2" maxlength="1200" placeholder="What would you like to check?" required></textarea>
+<button id="send" class="primary">Ask</button></form>
 </section>
 </main>
+<footer><label id="pick">Upload a file <span>· PDF, DOCX, Markdown or TXT</span>
+<input id="file" class="sr-only" type="file" accept=".pdf,.docx,.md,.markdown,.txt"></label></footer>
 <script type="module" src="panel.js"></script>
 </body>
 </html>

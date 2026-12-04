@@ -1,0 +1,465 @@
+{
+  "pbtResults": {
+    "4.4 Write property test for render fidelity in `panel.carousels.fidelity.property.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796307502760
+    },
+    "4.10 Write property test for restore clamping in `panel.carousels.restore.property.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796307599716
+    },
+    "4.8 Write property test for expansion in `panel.carousels.expansion.property.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796307604134
+    },
+    "4.9 Write property test for text fidelity in `panel.carousels.text.property.test.mjs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796307605979
+    }
+  },
+  "executionHistory": {
+    "1.1 Rewrite the findings markup in `src/panel.html`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974280
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306056107
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306111809
+      }
+    ],
+    "1.2 Add `SECTION_DISPLAY` to `src/sections.js`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974341
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306056498
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306111894
+      }
+    ],
+    "1.3 Write unit tests for the display metadata in `sections.display.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974398
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306116588
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306299030
+      }
+    ],
+    "2.1 Add the Design_System and component styles to `src/panel.css`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974455
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306117357
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306298854
+      }
+    ],
+    "2.2 Add layout, expanded-state and fit rules to `src/panel.css`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974505
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306304918
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307233647
+      }
+    ],
+    "2.3 Update `panel-text.test.mjs` for the new structure": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974563
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307239322
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307448018
+      }
+    ],
+    "2.4 Write the contrast test in `panel.contrast.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974613
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307240417
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307448113
+      }
+    ],
+    "3.1 Render the stacked carousels": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974671
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306305603
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307233512
+      }
+    ],
+    "3.2 Wire navigation, expansion and keyboard handling": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974738
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307238486
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307448584
+      }
+    ],
+    "4.1 Create the shared fake-DOM harness `panel.harness.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974827
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306118119
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306299580
+      }
+    ],
+    "4.2 Update `panel.empty.test.mjs` to use the harness and the new ids": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974897
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307241049
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307449206
+      }
+    ],
+    "4.3 Write example tests in `panel.carousels.render.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305974955
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307455573
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307539838
+      }
+    ],
+    "4.4 Write property test for render fidelity in `panel.carousels.fidelity.property.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975011
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307455870
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307540354
+      }
+    ],
+    "4.5 Write example tests in `panel.carousels.nav.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975092
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307456774
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307541464
+      }
+    ],
+    "4.6 Write property test for navigation in `panel.carousels.navigation.property.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975157
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307457622
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307542204
+      }
+    ],
+    "4.7 Write example tests in `panel.carousels.expand.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975221
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307458425
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307543019
+      }
+    ],
+    "4.8 Write property test for expansion in `panel.carousels.expansion.property.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975281
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307549557
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796308710298
+      }
+    ],
+    "4.9 Write property test for text fidelity in `panel.carousels.text.property.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975340
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307550692
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796308710424
+      }
+    ],
+    "4.10 Write property test for restore clamping in `panel.carousels.restore.property.test.mjs`": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975396
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307551821
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796308710777
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975455
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312631196
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312648958
+      }
+    ],
+    "6.1 Add the rendering check script": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975514
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307552229
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796308711700
+      }
+    ],
+    "6.2 Run the rendering check and tune the layout": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975572
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796308717471
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312411920
+      }
+    ],
+    "6.3 Run the impeccable detector once and resolve findings": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975632
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312420532
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312596688
+      }
+    ],
+    "7. Final checkpoint - Ensure all tests pass and the build works": [
+      {
+        "executionId": "e310207d-f1a5-4dd1-9b9c-f2ebdfd432f8",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796305975696
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312654385
+      },
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312668906
+      }
+    ],
+    "1. Markup and display metadata": [
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796306299090
+      }
+    ],
+    "2. Styles and design system": [
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307448151
+      }
+    ],
+    "3. Panel rendering and wiring in `src/panel.js`": [
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796307448616
+      }
+    ],
+    "4. Tests for the new structure": [
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796308710812
+      }
+    ],
+    "6. Rendering check and detector": [
+      {
+        "executionId": "28d18d5c-ddc6-47d4-bfa2-a8acb4f5cce6",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796312596769
+      }
+    ]
+  }
+}

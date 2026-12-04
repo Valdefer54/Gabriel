@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gabriel — Read with a second pair of eyes</title>
+<style>
+:root{color-scheme:light;--ink:#172335;--muted:#4e5a66;--paper:#faf9f5;--rule:#c7c8bf;--accent:#a63b22;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}header,main{max-width:1150px;margin:auto;padding-inline:clamp(20px,5vw,72px)}header{display:flex;align-items:center;justify-content:space-between;min-height:72px;border-bottom:1px solid var(--rule)}header strong,.name{font:600 26px Georgia,serif}a{color:inherit;text-underline-offset:4px}nav{display:flex;gap:18px;font-size:14px}.hero{padding-block:clamp(54px,9vh,110px);max-width:850px}h1,h2,h3{font-family:Georgia,serif;line-height:1.08;text-wrap:balance}h1{font-size:clamp(47px,7vw,90px);font-weight:normal;letter-spacing:-.05em;margin:0}h1 em{color:var(--accent)}.hero p{max-width:53ch;font-size:19px;color:var(--muted);margin:28px 0}button,.action{cursor:pointer;font:600 15px system-ui;padding:13px 18px;border-radius:6px;border:0;background:var(--ink);color:white;text-decoration:none;display:inline-block}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.scene{border-top:1px solid var(--rule);padding-block:48px 70px;min-height:76vh}h2{font-size:clamp(30px,4vw,50px);margin:0 0 24px;font-weight:normal}.spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden}.source,aside{padding:clamp(22px,4vw,50px)}.source{background:#fff}.mast{border-bottom:2px solid var(--ink);padding-bottom:10px;font:bold 25px Georgia,serif}.source h3{font-size:clamp(28px,3vw,44px);margin:22px 0}.source p{font:19px/1.6 Georgia,serif}.note{display:block;color:var(--muted);font-size:13px;margin-top:12px}aside{background:#edf0f3;border-left:1px solid var(--rule)}aside h3{font-size:27px;margin:0 0 12px}aside h4{font-size:17px;margin:0}aside p{margin:10px 0 18px}.who{display:block;margin-top:20px}.reply{margin:12px 0 0 16px;border-left:2px solid var(--rule);padding-left:18px}.marked{background:#ffe19b;color:var(--ink);box-decoration-break:clone}.next{display:inline-block;margin-top:20px}.passage{scroll-margin:2rem}.passage:focus-visible{outline:2px solid var(--accent)}@media(max-width:650px){.spread{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--rule)}.scene{padding-block:30px 42px}}
+</style></head><body>
+<header><strong>Gabriel</strong><nav aria-label="Walkthrough"><a href="#news">News</a><a href="#thread">Social posts</a></nav></header>
+<main>
+<section class="hero"><h1>What does the <em>evidence</em> actually say?</h1><p>Gabriel helps you spot loaded wording, check a claim, and find the sentence behind each reading note. Try it on a story and a conversation below.</p><a class="action" href="#news">Try the walkthrough ↓</a></section>
+<section id="news" class="scene"><h2>A prediction in the news</h2><div class="spread"><article class="source"><div class="mast">The Northbank Ledger</div><small class="note">Fictional news story · Interactive demo</small><h3>Library tries Saturday opening</h3><p>Northbank Library opened on a Saturday for the first time this month. Staff counted 48 visits that day.</p><p><span tabindex="-1" class="passage">The director expects attendance to double by spring.</span> The library has not released a baseline or a forecast explaining that estimate.</p><p>The pilot will run for six weeks. The council will then decide whether to keep the Saturday hours.</p></article>
+<aside aria-label="Gabriel news demo"><div class="start"><h3>Need a hand?</h3><button>Start analysis</button></div><div class="finding" hidden><h3 tabindex="-1">Insufficient evidence</h3><h4>One Saturday, a spring forecast</h4><p>The count tells us how many visits staff recorded that day. What earlier count would let us check whether attendance has doubled?</p><button>Show passage on page</button></div></aside></div><a class="next" href="#thread">Next: read a conversation ↓</a></section>
+<section id="thread" class="scene"><h2>A claim in the replies</h2><div class="spread"><article class="source"><div class="mast">Thread</div><small class="note">Fictional social posts · Interactive demo</small><strong class="who">Northbank Library</strong><p>We counted 48 visits during our first Saturday opening. The trial runs for six weeks.</p><div class="reply"><strong>Sam Reed</strong><p><span tabindex="-1" class="passage">My two neighbors went on Saturday, so everyone in town wants weekend hours.</span></p></div></article><aside aria-label="Gabriel thread demo"><div class="start"><h3>Need a hand?</h3><button>Start analysis</button></div><div class="finding" hidden><h3 tabindex="-1">Possible fallacy</h3><h4>Two neighbors speak for a town</h4><p>Sam uses two visits to claim everyone wants weekend hours. What do residents who stayed home think?</p><button>Show passage on page</button></div></aside></div></section></main>
+<script>
+for (const scene of document.querySelectorAll('.scene')) {
+  const start = scene.querySelector('.start');
+  const finding = scene.querySelector('.finding');
+  start.querySelector('button').onclick = () => {
+    start.hidden = true;
+    finding.hidden = false;
+    finding.querySelector('h3').focus();
+  };
+  finding.querySelector('button').onclick = () => {
+    const passage = scene.querySelector('.passage');
+    passage.classList.add('marked');
+    passage.focus();
+    passage.scrollIntoView({block:'center'});
+  };
+}
+</script></body></html>

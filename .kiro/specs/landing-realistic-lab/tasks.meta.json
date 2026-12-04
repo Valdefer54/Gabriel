@@ -1,0 +1,1252 @@
+{
+  "pbtResults": {
+    "4.4 Write property test for runtime verification ignoring the authored `valid` flag": {
+      "status": "passed",
+      "lastRunTimestamp": 1796333949892
+    }
+  },
+  "executionHistory": {
+    "1. Extend design tokens and remove the header in favor of a fixed Brand_Mark": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671082
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333713360
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333907546
+      }
+    ],
+    "2. Enlarge Scene typography to full-width display statements": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671176
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333908702
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333971854
+      }
+    ],
+    "3. Checkpoint — layout shell review": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671251
+      }
+    ],
+    "4.1 Replace `site/js/fixtures.js` with the three Lab_Fixtures (`atlantic`, `x-post`, `uber-terms`)": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671323
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333713542
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333907668
+      }
+    ],
+    "4.2 Write unit tests for the Lab_Fixtures": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671395
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333909725
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333971935
+      }
+    ],
+    "4.3 Write property test for quotation verification matching authored intent": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671469
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333910551
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333972011
+      }
+    ],
+    "4.4 Write property test for runtime verification ignoring the authored `valid` flag": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671543
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333911373
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333972400
+      }
+    ],
+    "5. Checkpoint — fixture data review": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671651
+      }
+    ],
+    "6.1 Create `site/js/renderer-atlantic.js` and `site/css/renderer-atlantic.css`": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671721
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333973312
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334074228
+      }
+    ],
+    "6.2 Write unit tests for the Atlantic_Renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671788
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334077349
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334173871
+      }
+    ],
+    "7.1 Create `site/js/renderer-x.js` and `site/css/renderer-x.css`": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671858
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333974335
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334075216
+      }
+    ],
+    "7.2 Write unit and property tests for the X_Renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671928
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334078363
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334173922
+      }
+    ],
+    "8.1 Create `site/js/renderer-uber.js` and `site/css/renderer-uber.css`": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333671999
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333975055
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334076328
+      }
+    ],
+    "8.2 Write unit and property tests for the Uber_Renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672067
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334079195
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334174235
+      }
+    ],
+    "9. Checkpoint — renderers review": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672136
+      }
+    ],
+    "10.1 Write unit tests for the renderer dispatch and fallback path": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672205
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334384963
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334463706
+      }
+    ],
+    "11.1 Add `SECTION_DISPLAY`, `sectionKeyFor`, `partitionFindings`, `carouselReducer` pure helpers to `site/js/panel.js`, mirroring `src/sections.js`'s semantics without importing it": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672276
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334092433
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334176675
+      }
+    ],
+    "11.2 Implement `renderCarousels(opts)` in `site/js/panel.js`": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672346
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334177291
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334289191
+      }
+    ],
+    "11.3 Implement the expand/collapse-on-move behavior": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672412
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334291060
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334382307
+      }
+    ],
+    "11.4 Write unit tests for the carousel helpers and renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672481
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334467724
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334784210
+      }
+    ],
+    "11.5 Write property tests for carousel navigation and toggling": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672549
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334787398
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334869479
+      }
+    ],
+    "12.1 Write a static CSS assertion test for the workspace column width": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672615
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334788392
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334870040
+      }
+    ],
+    "13. Checkpoint — Simulator and Mock_Panel review": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672688
+      }
+    ],
+    "14.1 Write unit tests for the Closing Scene and footer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672792
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334874588
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334901279
+      }
+    ],
+    "15.1 Write unit tests for the updated narrative wiring": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672863
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334903598
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334932721
+      }
+    ],
+    "16.1 Write the contrast computation unit test": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333672932
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334934963
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334980653
+      }
+    ],
+    "17. Checkpoint — closing scene and accessibility review": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673022
+      }
+    ],
+    "18.1 Extend `site/site.test.mjs`": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673096
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334983606
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335017997
+      }
+    ],
+    "18.2 Confirm `site/boundary.test.mjs` passes unchanged against the new renderer files": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673168
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335018717
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335027461
+      }
+    ],
+    "18.3 Confirm `wording.test.mjs` passes unchanged against the new fixture and renderer text": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673237
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335022372
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335027628
+      }
+    ],
+    "18.4 Write a Mock_Panel markup order test": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673306
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335028346
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335089061
+      }
+    ],
+    "18.5 Update `site/README.md`": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673375
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335089578
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335126949
+      }
+    ],
+    "19. Checkpoint — full test suite": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673441
+      }
+    ],
+    "20.1 Extend `scripts/render-check.mjs` (or add a sibling script following its existing `spawnSync`/`--dump-dom`/`--screenshot` pattern) with cases that load `site/index.html` via a `file://` URL at 1440x900, 1024x768, 390x844 and 320x640": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673511
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335136274
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335365915
+      }
+    ],
+    "20.2 Run the extended render check and record results": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673583
+      }
+    ],
+    "21. Run the impeccable detector once": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673653
+      }
+    ],
+    "22. Final checkpoint": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333673720
+      }
+    ],
+    "4. Author the three realistic Lab_Fixtures": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796333972472
+      }
+    ],
+    "10. Wire `simulator.js` to dispatch to the three Site_Renderers": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334080311
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334175345
+      }
+    ],
+    "6. Build the Atlantic_Renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334174003
+      }
+    ],
+    "7. Build the X_Renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334174088
+      }
+    ],
+    "8. Build the Uber_Renderer": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334174306
+      }
+    ],
+    "12. Restyle `css/simulator.css` to match the real panel and resize the workspace": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334178416
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334289261
+      }
+    ],
+    "14. Rewrite the Closing Scene and footer notices": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334179264
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334289512
+      }
+    ],
+    "15. Update `narrative.js` for the removed nav and the optional scene dots": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334180054
+      },
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334290426
+      }
+    ],
+    "11. Rebuild `js/panel.js` as the stacked-carousel Mock_Panel": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334869554
+      }
+    ],
+    "16. Update the Brand_Mark fixed-position and contrast rules, and verify accessibility invariants": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796334980742
+      }
+    ],
+    "18. Update site-wide integrity tests for the new structure": [
+      {
+        "executionId": "a4c9bebd-166a-4d8e-8361-2281e8c14ff9",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796335127056
+      }
+    ],
+    "23.1 Restructure the Simulator Scene markup in `site/index.html`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338781190
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338823262
+      }
+    ],
+    "24.1 Implement `helpers.chrome.inert(el)` and `helpers.chrome.icon(name)` in `site/js/simulator.js`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338830188
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338885702
+      }
+    ],
+    "23.2 Rebuild `mount()`/`select()` in `site/js/simulator.js` around the stage": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338889079
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338942353
+      }
+    ],
+    "23.3 Write the stage layout CSS in `site/css/simulator.css`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796338951936
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796339057351
+      }
+    ],
+    "23.4 Align the stage to the viewport in `site/css/narrative.css`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796339062017
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796340398413
+      }
+    ],
+    "25.1 Extend `site/js/renderer-atlantic.js` and `site/css/renderer-atlantic.css`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796340398501
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796340594475
+      }
+    ],
+    "25.2 Extend `site/js/renderer-x.js` and `site/css/renderer-x.css`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796340595479
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796340873217
+      }
+    ],
+    "25.3 Extend `site/js/renderer-uber.js` and `site/css/renderer-uber.css`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796340873295
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341112484
+      }
+    ],
+    "23.6 Write unit tests for the stage structure and sheet toggle": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341112591
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341165856
+      }
+    ],
+    "25. Build the full Site_Chrome in each renderer": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341112707
+      }
+    ],
+    "23. Build the Full_Viewport_Stage for the Simulator Scene": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341165969
+      }
+    ],
+    "24.2 Write unit tests for `helpers.chrome`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341166564
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341205773
+      }
+    ],
+    "26.1 Rewrite the old grid and container assertions in `site/site.test.mjs`": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341205843
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341240077
+      }
+    ],
+    "24. Add the shared `helpers.chrome` utilities": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341205936
+      }
+    ],
+    "26.2 Add chrome-presence tests to the three `renderer-*.test.mjs` files": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341240896
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341307577
+      }
+    ],
+    "26.3 Add inertness and asset-scan tests to the three `renderer-*.test.mjs` files": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341308462
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341413413
+      }
+    ],
+    "26.4 Write the CSS specificity guard test": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341413646
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341447339
+      }
+    ],
+    "26. Rewrite and add tests for the stage and the chrome": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341447423
+      }
+    ],
+    "28.1 Add stage, panel and Brand_Mark geometry checks": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341448052
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341731587
+      }
+    ],
+    "28.2 Add scroll, chrome and overflow checks": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341731757
+      }
+    ],
+    "29.2 Read the screenshots and write the render report": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796341731870
+      },
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796342480910
+      }
+    ],
+    "29.1 Run the extended render check": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796342479908
+      }
+    ],
+    "29. Run the render check and read the screenshots": [
+      {
+        "executionId": "b68f2f36-91ee-4d07-8971-282f9ab0ce6a",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796342481239
+      }
+    ],
+    "32.1 Create `api/fixture-registry.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346361162
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346410835
+      }
+    ],
+    "32.2 Write `api/fixture-registry.test.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346410972
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346471868
+      }
+    ],
+    "32. Add the Fixture_Text_Registry": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346471978
+      }
+    ],
+    "33.1 Implement the handler core": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346472469
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346531978
+      }
+    ],
+    "33.2 Implement the safeguards": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346532688
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346608686
+      }
+    ],
+    "33.3 Write `api/analyze.test.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346609283
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346688678
+      }
+    ],
+    "34.1 Implement `site/js/live.js`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346688761
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346803775
+      }
+    ],
+    "33. Build the Demo_Endpoint `api/analyze.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346688854
+      }
+    ],
+    "34.2 Write `site/js/live.test.mjs` with a stubbed `fetch`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346804090
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346861903
+      }
+    ],
+    "34. Build the live client `site/js/live.js`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346862024
+      }
+    ],
+    "35.1 Update `site/js/simulator.js`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796346862522
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347017487
+      }
+    ],
+    "35.2 Wire `live.js` into `site/index.html`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347017991
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347066296
+      }
+    ],
+    "35.3 Extend `site/js/simulator.test.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347067110
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347182047
+      }
+    ],
+    "35. Integrate live analysis into the Simulator": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347182198
+      }
+    ],
+    "36.1 Rewrite the markup and logic in `site/js/panel.js`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347182300
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347497030
+      }
+    ],
+    "36.2 Create `site/css/panel-mirror.css` and link it": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347497729
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347828004
+      }
+    ],
+    "36.3 Update `site/js/simulator.js` `buildPanel()` and the stage CSS": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796347828146
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348099090
+      }
+    ],
+    "36.4 Write `site/js/panel.parity.test.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348099276
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348203132
+      }
+    ],
+    "36.5 Update existing panel tests and guards": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348204144
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348252734
+      }
+    ],
+    "36. Rebuild the Mock_Panel as the Panel_Mirror": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348252793
+      }
+    ],
+    "37.1 Update `site/index.html`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348253601
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348343754
+      }
+    ],
+    "37.2 Update the docs wording": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348344040
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348449160
+      }
+    ],
+    "37.3 Update the tests for the disclosure": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348449797
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348515930
+      }
+    ],
+    "37. Rewrite the disclosure wording for live analysis": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348515986
+      }
+    ],
+    "38.1 Create `vercel.json` at the repository root": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348516137
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348630525
+      }
+    ],
+    "38.2 Update `.env.example`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348631547
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348642191
+      }
+    ],
+    "38.3 Add a DEPLOYMENT section to `DEVELOPMENT.md`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348642987
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348704710
+      }
+    ],
+    "38. Add deployment configuration and docs": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348704778
+      }
+    ],
+    "39.1 Write `site/deploy.test.mjs` (or `deploy.test.mjs` at the root)": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348712730
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348779299
+      }
+    ],
+    "39.2 Extend the boundary and secret scans": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348780010
+      }
+    ],
+    "39. Add the deployment and boundary checks": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348780062
+      }
+    ],
+    "40.1 Write `scripts/live-check.mjs`": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796348780863
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796349726421
+      }
+    ],
+    "40.2 Run it and record the results honestly": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796349808190
+      }
+    ],
+    "40. Run a real end-to-end live check": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796349808261
+      }
+    ],
+    "41.1 Run `npm run render-check` (and the site script), fixing implementation defects rather than the check, until it passes": [
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796349819845
+      },
+      {
+        "executionId": "59d4235b-dc64-4b1f-b0d8-37f919d2b2b7",
+        "chatSessionId": "sess_1b81d643-65f4-4ec7-b774-04ae58570a34",
+        "timestamp": 1796351129005
+      }
+    ]
+  }
+}

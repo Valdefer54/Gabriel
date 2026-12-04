@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules
+dist
+release
+render-output
+.kiro
+.git
+.github
+*.test.mjs

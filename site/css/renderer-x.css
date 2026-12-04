@@ -1,0 +1,493 @@
+/*
+ * Gabriel landing page: X_Renderer styles (styled replica, light theme).
+ * Colours are literal replica values on white, deliberately independent of
+ * the Gabriel palette so the "page inside the page" reads as another site.
+ * Contrast on #ffffff: #0f1419 text 18.9:1, #536471 secondary 5.9:1,
+ * #ffffff on #2f3e4e avatar 10.9:1.
+ * Dividers (#cfd9de) are decorative only.
+ *
+ * Class names (all prefixed gbx-):
+ *   gbx-page           root element
+ *   gbx-column         centered column, max 600px, fluid down to 280px
+ *   gbx-topbar         sticky-looking top bar
+ *   gbx-back           back arrow (decorative)
+ *   gbx-topbar-title   "Post" title
+ *   gbx-wordmark       stylized X mark wrapper
+ *   gbx-wordmark-glyph the inline SVG X
+ *   gbx-post           main post card
+ *   gbx-post-head      avatar + names row
+ *   gbx-who            name/handle stack
+ *   gbx-name           display name
+ *   gbx-handle         @handle
+ *   gbx-avatar         CSS circle with initials
+ *     gbx-avatar-lg / -md / -sm   size variants
+ *   gbx-text           post text (pre-wrap); -main and -reply variants
+ *   gbx-metaline       timestamp + views line
+ *   gbx-timestamp, gbx-dot, gbx-views-num, gbx-views-label
+ *   gbx-counts         engagement counts row
+ *   gbx-count, gbx-count-num, gbx-count-label
+ *   gbx-actions        icon row; gbx-actions-small for replies
+ *   gbx-action, gbx-icon  one icon item and its SVG
+ *   gbx-compose        static "Post your reply" row
+ *   gbx-compose-hint, gbx-compose-button
+ *   gbx-replies        reply list
+ *   gbx-reply          one reply article
+ *   gbx-reply-side, gbx-reply-body, gbx-reply-head
+ */
+.gbx-page {
+  --gbx-text: #0f1419;
+  --gbx-muted: #536471;
+  --gbx-divider: #cfd9de;
+  --gbx-avatar: #2f3e4e;
+  --gbx-blue: #1558a8;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  color: var(--gbx-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.gbx-page *,
+.gbx-page *::before,
+.gbx-page *::after {
+  box-sizing: border-box;
+}
+
+.gbx-column {
+  width: 100%;
+  min-width: 0;
+  max-width: 600px;
+  margin: 0;
+  border-inline: 1px solid var(--gbx-divider);
+  background: #ffffff;
+}
+
+/* Top bar */
+.gbx-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 53px;
+  padding: 0 16px;
+  background: rgb(255 255 255 / 0.92);
+  border-bottom: 1px solid var(--gbx-divider);
+}
+
+.gbx-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--gbx-text);
+}
+
+.gbx-topbar-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.gbx-wordmark {
+  display: inline-flex;
+  color: var(--gbx-text);
+}
+
+/* Avatars */
+.gbx-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gbx-avatar);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.gbx-avatar-lg { width: 48px; height: 48px; font-size: 17px; }
+.gbx-avatar-md { width: 40px; height: 40px; font-size: 15px; }
+.gbx-avatar-sm { width: 40px; height: 40px; font-size: 14px; }
+
+/* Names */
+.gbx-name {
+  display: block;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--gbx-text);
+}
+
+.gbx-handle {
+  display: block;
+  min-width: 0;
+  color: var(--gbx-muted);
+}
+
+/* Main post */
+.gbx-post {
+  padding: 12px 16px 0;
+}
+
+.gbx-post-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gbx-who {
+  min-width: 0;
+}
+
+.gbx-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--gbx-text);
+}
+
+.gbx-text-main {
+  margin-top: 12px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.gbx-text-reply {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.gbx-metaline {
+  margin: 16px 0 0;
+  color: var(--gbx-muted);
+  font-size: 15px;
+}
+
+.gbx-dot {
+  margin: 0 4px;
+}
+
+.gbx-views-num {
+  font-weight: 700;
+  color: var(--gbx-text);
+}
+
+.gbx-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--gbx-divider);
+  color: var(--gbx-muted);
+  font-size: 14px;
+}
+
+.gbx-count-num {
+  font-weight: 700;
+  color: var(--gbx-text);
+}
+
+/* Icon rows */
+.gbx-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  color: var(--gbx-muted);
+}
+
+.gbx-post > .gbx-actions {
+  border-top: 1px solid var(--gbx-divider);
+}
+
+.gbx-actions-small {
+  max-width: 320px;
+  padding: 8px 0 0;
+}
+
+.gbx-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+:where(.gbx-page) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+:where(.gbx-page) button:focus-visible {
+  outline: 3px solid var(--gbx-blue);
+  outline-offset: 2px;
+}
+.gbx-actions .gbx-action svg { width: 20px; height: 20px; }
+.gbx-action-count { font-size: 13px; }
+
+.gbx-icon {
+  display: block;
+  flex: none;
+}
+
+/* Reply composer (static) */
+.gbx-compose {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--gbx-divider);
+  border-bottom: 1px solid var(--gbx-divider);
+}
+
+.gbx-compose-hint {
+  flex: 1;
+  min-width: 0;
+  color: var(--gbx-muted);
+  font-size: 19px;
+}
+
+.gbx-compose-button {
+  flex: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--gbx-text);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Replies */
+.gbx-replies {
+  min-width: 0;
+}
+
+.gbx-reply {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gbx-divider);
+}
+
+.gbx-reply-side {
+  flex: none;
+}
+
+.gbx-reply-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.gbx-reply-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  min-width: 0;
+}
+
+/* Three-column shell */
+.gbx-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 600px) 300px;
+  justify-content: center;
+  align-items: start;
+  min-width: 0;
+}
+.gbx-rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 12px 12px 0;
+}
+.gbx-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 50px;
+  height: 50px;
+  color: var(--gbx-text);
+}
+.gbx-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gbx-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 12px 16px 12px 12px;
+  border-radius: 999px;
+  color: var(--gbx-text);
+  font-size: 19px;
+}
+.gbx-rail-item svg, .gbx-rail-post-icon { flex: none; width: 26px; height: 26px; }
+.gbx-rail-active { font-weight: 700; }
+.gbx-rail-label { min-width: 0; }
+.gbx-rail-post {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--gbx-blue);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.gbx-rail-post-icon { display: none; }
+.gbx-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 16px;
+  padding: 10px 8px;
+  border-radius: 999px;
+}
+.gbx-account-who { min-width: 0; }
+.gbx-account-who .gbx-name, .gbx-account-who .gbx-handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+/* Right column */
+.gbx-aside {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 4px 0 16px 24px;
+}
+.gbx-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #eff3f4;
+  color: var(--gbx-muted);
+  font-size: 15px;
+}
+.gbx-search svg { flex: none; width: 20px; height: 20px; }
+.gbx-happening {
+  border-radius: 16px;
+  background: #f7f9f9;
+  padding: 12px 0 4px;
+}
+.gbx-happening-title {
+  font-family: inherit;
+  margin: 0;
+  padding: 0 16px 8px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.gbx-trend {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1px;
+  padding: 10px 16px;
+}
+.gbx-trend-kicker, .gbx-trend-count { color: var(--gbx-muted); font-size: 13px; }
+.gbx-trend-topic { font-weight: 700; font-size: 15px; }
+/* Footer links and sign-up bar */
+.gbx-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 20px 16px 28px;
+  border-top: 1px solid var(--gbx-divider);
+  color: var(--gbx-muted);
+  font-size: 13px;
+}
+.gbx-footer-link:hover { text-decoration: underline; }
+.gbx-signup {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  background: var(--gbx-blue);
+  color: #ffffff;
+}
+.gbx-signup-copy { display: flex; flex-direction: column; min-width: 0; flex: 1 1 240px; }
+.gbx-signup-title { font-size: 20px; font-weight: 800; }
+.gbx-signup-sub { font-size: 15px; }
+.gbx-signup-buttons { display: flex; gap: 12px; flex: none; }
+.gbx-signup-login, .gbx-signup-join {
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid #ffffff;
+}
+.gbx-signup-login { color: #ffffff; }
+.gbx-signup-join { background: #ffffff; color: var(--gbx-text); }
+/* Narrower frames: container width, not viewport width */
+@container (max-width: 71rem) {
+  .gbx-shell { grid-template-columns: 72px minmax(0, 600px) 280px; }
+  .gbx-rail { align-items: center; padding-right: 0; }
+  .gbx-wordmark { align-self: center; }
+  .gbx-rail-nav { align-items: center; }
+  .gbx-rail-item { padding: 12px; align-self: center; }
+  .gbx-rail-label, .gbx-account-who, .gbx-rail-post-label { display: none; }
+  .gbx-rail-post { width: 50px; padding: 0; }
+  .gbx-rail-post-icon { display: block; }
+  .gbx-account { padding: 0; margin-top: 12px; }
+}
+@container (max-width: 56rem) {
+  .gbx-shell { grid-template-columns: 72px minmax(0, 1fr); }
+  .gbx-aside { display: none; }
+  .gbx-column { max-width: none; }
+}
+@container (max-width: 30rem) {
+  .gbx-shell { grid-template-columns: 52px minmax(0, 1fr); }
+  .gbx-rail-item { padding: 10px 8px; }
+  .gbx-rail-post { width: 40px; min-height: 40px; }
+  .gbx-wordmark { width: 40px; }
+  .gbx-topbar { gap: 12px; padding: 0 8px; }
+  .gbx-post, .gbx-compose, .gbx-reply { padding-inline: 10px; }
+  .gbx-text-main { font-size: 17px; }
+  .gbx-compose-hint { font-size: 16px; }
+  .gbx-reply { gap: 8px; }
+  .gbx-signup { padding: 10px 12px; }
+  .gbx-signup-title { font-size: 17px; }
+}

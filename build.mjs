@@ -10,3 +10,8 @@ for (const name of ['pdf.min.mjs', 'pdf.worker.min.mjs']) {
 for (const name of ['LICENSE', 'cmaps', 'standard_fonts']) {
   await cp(`${pdf}/${name}`, `dist/pdf/${name}`, { recursive: true });
 }
+
+await mkdir('dist/zip', { recursive: true });
+for (const name of ['esm/browser.js', 'LICENSE']) {
+  await cp('node_modules/fflate/' + name, 'dist/zip/' + name.split('/').pop());
+}

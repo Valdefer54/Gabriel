@@ -28,8 +28,8 @@ Use the form only for bonuses the entrant actually qualifies for. Startup requir
 | Elapsed | Screen and narration |
 | --- | --- |
 | 0–15 s | Open the fictional library story. “A library counted 48 visits. The director expects attendance to double. How much of that forecast can we actually check?” |
-| 15–45 s | Open the panel, show the prepared text and select Analyze. Explain that the reader chooses when to send the text. |
-| 45–80 s | Show a finding and click its source passage. Translate the actual finding and quotation shown. |
+| 15–45 s | Open the panel, select Start analysis. Explain that the reader chooses when to send the text. |
+| 45–80 s | Show a finding and click its source passage. Show the English finding and the supporting quotation. |
 | 80–105 s | Ask how many visits staff counted. Show the answer and the matching quote. Contrast the recorded count with the prediction in the original text. |
 | 105–135 s | Show one verified Kiro-assisted development decision from a real development session. Describe its effect on what the reader just saw. |
 | 135–145 s | End on the product and state where judges can open the working build. |

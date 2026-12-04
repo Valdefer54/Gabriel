@@ -5,4 +5,6 @@ release/
 .env.*
 !.env.example
 configuracion.txt
+configuration.txt
 npm-debug.log*
+render-output/

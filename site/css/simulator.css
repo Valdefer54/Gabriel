@@ -1,0 +1,513 @@
+/*
+ * Gabriel landing page: Simulator styles (Mock_Browser, Simulated_Page,
+ * Mock_Panel). Reads colour, type, spacing and motion only from tokens.css
+ * (var(--gb-*)). The only literals are lengths (44px targets, layout sizes).
+ *
+ * CLASS CONTRACT FOR js/simulator.js (use these names exactly).
+ * The Mock_Panel (everything inside gb-panel) is styled in
+ * css/panel-mirror.css; only the dock that holds it is styled here.
+ *
+ *   Simulator shell
+ *     gb-sim              root element of the Simulator (section content)
+ *     gb-selector         wrapper of the page selector (role="group" with a label)
+ *     gb-selector-label   visible label text ("Choose a fictional page")
+ *     gb-selector-option  one <button type="button"> per Fixture;
+ *                         selected one has aria-pressed="true"
+ *     gb-stage            Full_Viewport_Stage: 100vh/100dvh, holds the bar and body
+ *                         (the loading list items also carry gb-stage; those are
+ *                         scoped under .gb-stages)
+ *     gb-stage-bar        single-row bar holding the gb-selector
+ *     gb-stage-body       grid holding gb-browser and gb-panel-dock
+ *     gb-panel-dock       full-height dock (bottom sheet below 45rem)
+ *     gb-sheet-toggle     Narrow_Layout button that shows or hides the panel
+ *     gb-sim-status       the single role="status" live region (visually hidden)
+ *
+ *   Mock_Browser
+ *     gb-browser          the whole browser window
+ *     gb-browser-bar      top bar holding tab and address
+ *     gb-tab              tab chip; contains gb-tab-title
+ *     gb-tab-title        tab title text
+ *     gb-address          fictional address text (not a link, not an input)
+ *     gb-fictional        "Fictional page" label, always visible, in the bar
+ *     gb-viewport         scroll region under the bar that holds the page
+ *                         (give tabindex="0" and an aria-label in JS)
+ *
+ *   Simulated_Page (inside gb-viewport; exactly one view per Fixture)
+ *     gb-page             page wrapper; add gb-page-paginated or
+ *                         gb-page-threaded as a second class
+ *     gb-page-heading     page or document title
+ *     gb-pager            pagination bar (paginated view only)
+ *     gb-pager-button     previous / next <button type="button">
+ *     gb-pager-status     "Page 2 of 3" text
+ *     gb-page-text        the text of one page or article body. JS must keep
+ *                         the exact characters; white-space is preserved here
+ *     gb-thread           list wrapper of posts (threaded view only)
+ *     gb-post             one post (<article> or <li>)
+ *     gb-post-number      "Post 3" label
+ *     gb-post-author      author name
+ *     gb-post-text        text of one post
+ *     gb-highlight        wraps the located passage (<mark class="gb-highlight">);
+ *                         background colour plus underline and outline cue
+ *
+ *   States and modifiers
+ *     [aria-pressed="true"] on gb-selector-option, [hidden] on any element,
+ *     [open] on gb-log (<details>), [data-gb-state] on gb-stage and
+ *     gb-log-entry (values done|current|pending, verified|rejected).
+ *
+ * CLS: gb-viewport and gb-panel scroll inside fixed boxes, so switching page,
+ * loading, notes, log and highlight never move the layout.
+ */
+
+.gb-sim {
+  display: block;
+  width: 100%;
+  color: var(--gb-ink);
+  font-family: var(--gb-font-body);
+  font-size: var(--gb-size-1);
+  line-height: var(--gb-line-height-body);
+  min-width: 0;
+}
+
+.gb-sim *,
+.gb-sim *::before,
+.gb-sim *::after {
+  box-sizing: border-box;
+}
+
+:where(.gb-sim) button,
+:where(.gb-sim) textarea,
+:where(.gb-sim) summary {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visually hidden text used by the panel (live region, screen-reader twins). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Visible focus on every interactive element (>= 3:1 via border-strong/accent). */
+.gb-sim :is(button, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--gb-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--gb-paper);
+}
+
+.gb-sim-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gb-sim [hidden] {
+  display: none !important;
+}
+
+/* ---------- Page selector ---------- */
+
+.gb-selector {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--gb-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.gb-selector-label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--gb-ink);
+  padding: 0;
+}
+
+.gb-selector-option {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem var(--gb-space-2);
+  background: var(--gb-paper);
+  border: 2px solid var(--gb-border-strong);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+  /* Colour, background and border change together so text never sits on a matching fill mid-transition. */
+  color: var(--gb-ink);
+  transition: background-color var(--gb-motion-fast) var(--gb-ease), color var(--gb-motion-fast) var(--gb-ease), border-color var(--gb-motion-fast) var(--gb-ease);
+}
+
+.gb-selector-option:hover {
+  background: var(--gb-tint);
+}
+
+/* Selected: fill + heavier border + check mark, not colour alone. */
+.gb-selector-option[aria-pressed='true'] {
+  background: var(--gb-accent);
+  border-color: var(--gb-accent);
+  color: var(--gb-paper);
+  font-weight: 600;
+}
+
+.gb-selector-option[aria-pressed='true']::before {
+  content: '\2713\00a0';
+}
+
+/* ---------- Full_Viewport_Stage ---------- */
+
+.gb-sim > .gb-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--gb-paper);
+}
+
+/* Single row. Left padding clears the fixed Brand_Mark (see narrative.css). */
+.gb-stage-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.25rem var(--gb-space-2) 0.25rem var(--gb-brand-clear);
+  background: var(--gb-tint);
+  border-bottom: 2px solid var(--gb-border-strong);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (min-width: 45rem) {
+  .gb-stage-bar {
+    height: var(--gb-stage-bar-h);
+    max-height: var(--gb-stage-bar-h);
+  }
+}
+
+.gb-stage-body {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+}
+
+.gb-panel-dock {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--gb-paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gb-sheet-toggle {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.5rem var(--gb-space-2);
+  background: var(--gb-accent);
+  color: var(--gb-paper);
+  border: 0;
+  border-bottom: 2px solid var(--gb-paper);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gb-sheet-toggle::after {
+  content: ' \25B2';
+}
+
+.gb-sheet-toggle[aria-expanded='true']::after {
+  content: ' \25BC';
+}
+
+@media (min-width: 45rem) {
+  .gb-stage-body {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 400px);
+  }
+
+  .gb-panel-dock {
+    height: 100%;
+    border-left: 2px solid var(--gb-border-strong);
+  }
+
+  .gb-sheet-toggle {
+    display: none;
+  }
+}
+
+/* Narrow_Layout: the dock is a bottom sheet over the browser. */
+@media (max-width: 44.99rem) {
+  .gb-panel-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10; /* above the replica's own sticky and fixed chrome (consent bar, player) */
+    max-height: 45dvh;
+    border-top: 2px solid var(--gb-border-strong);
+    box-shadow: 0 -4px 12px rgb(23 35 53 / 0.16);
+  }
+
+  .gb-panel-dock[data-expanded='false'] .gb-panel {
+    display: none;
+  }
+}
+
+/* ---------- Mock_Browser ---------- */
+
+.gb-browser {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--gb-paper);
+  overflow: hidden;
+}
+
+.gb-browser-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gb-space-1);
+  padding: var(--gb-space-1) var(--gb-space-2);
+  background: var(--gb-tint);
+  border-bottom: 2px solid var(--gb-border-strong);
+  min-height: 5.5rem; /* reserved so a long title never shifts layout */
+  align-content: center;
+}
+
+.gb-tab {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.25rem var(--gb-space-1);
+  background: var(--gb-paper);
+  border: 1px solid var(--gb-border-strong);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.gb-tab-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gb-size-0);
+  font-weight: 600;
+  color: var(--gb-ink);
+}
+
+.gb-address {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.25rem var(--gb-space-1);
+  background: var(--gb-paper);
+  border: 1px solid var(--gb-border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gb-size-0);
+  color: var(--gb-muted);
+}
+
+/* Label with a border and a leading glyph so it reads without colour. */
+.gb-fictional {
+  flex: 0 0 auto;
+  padding: 0.25rem var(--gb-space-1);
+  border: 2px dashed var(--gb-emphasis);
+  border-radius: 0.25rem;
+  font-size: var(--gb-size-0);
+  font-weight: 700;
+  color: var(--gb-emphasis);
+  background: var(--gb-paper);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gb-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  background: var(--gb-paper);
+  color: var(--gb-ink);
+  overscroll-behavior: contain;
+}
+
+/* ---------- Simulated_Page ---------- */
+
+.gb-page {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.gb-page-heading {
+  margin: 0 0 var(--gb-space-2);
+  font-family: var(--gb-font-display);
+  font-size: var(--gb-size-3);
+  line-height: var(--gb-line-height-display);
+  color: var(--gb-ink);
+  overflow-wrap: anywhere;
+}
+
+.gb-page-text {
+  margin: 0 0 var(--gb-space-2);
+  white-space: pre-wrap; /* keep the Fixture's exact characters */
+  overflow-wrap: anywhere;
+  font-family: var(--gb-font-display);
+  font-size: var(--gb-size-1);
+  line-height: var(--gb-line-height-body);
+}
+
+.gb-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gb-space-1);
+  margin: 0 0 var(--gb-space-2);
+  padding-bottom: var(--gb-space-1);
+  border-bottom: 1px solid var(--gb-border-strong);
+}
+
+.gb-pager-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem var(--gb-space-2);
+  background: var(--gb-paper);
+  border: 2px solid var(--gb-border-strong);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.gb-pager-button:hover:not(:disabled) {
+  background: var(--gb-tint);
+}
+
+.gb-pager-button:disabled {
+  color: var(--gb-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.gb-pager-status {
+  font-size: var(--gb-size-0);
+  font-weight: 600;
+  color: var(--gb-muted);
+}
+
+/* Threaded view */
+
+.gb-thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gb-space-2);
+}
+
+.gb-post {
+  padding: var(--gb-space-2);
+  background: var(--gb-tint);
+  border-left: 4px solid var(--gb-border-strong);
+  border-radius: 0.25rem;
+  min-width: 0;
+}
+
+.gb-post-number {
+  display: inline-block;
+  margin-right: var(--gb-space-1);
+  font-size: var(--gb-size-0);
+  font-weight: 700;
+  color: var(--gb-muted);
+}
+
+.gb-post-author {
+  font-weight: 700;
+  color: var(--gb-ink);
+  overflow-wrap: anywhere;
+}
+
+.gb-post-text {
+  margin: var(--gb-space-1) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Highlight: tinted background + underline + outline, so colour is not the
+   only cue (Req 8.4). ink on this mix stays above 4.5:1. */
+.gb-highlight {
+  background: var(--gb-tint);
+  background: color-mix(in srgb, var(--gb-emphasis) 24%, var(--gb-paper));
+  color: var(--gb-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--gb-emphasis);
+  text-underline-offset: 3px;
+  outline: 2px solid var(--gb-emphasis);
+  outline-offset: 2px;
+  border-radius: 0.125rem;
+}
+
+.gb-highlight:focus-visible {
+  outline: 4px double var(--gb-accent);
+  outline-offset: 3px;
+}
+
+
+/* ---------- Fallback, reduced motion ---------- */
+/* The Mock_Panel is styled in panel-mirror.css, scoped under .gb-panel. */
+
+.gb-empty {
+  margin: 0;
+  padding: var(--gb-space-2);
+  border: 1px dashed var(--gb-border-strong);
+  border-radius: 0.5rem;
+  color: var(--gb-muted);
+  min-height: 18rem;
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-sim * {
+    transition-duration: 0ms !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

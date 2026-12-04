@@ -1,0 +1,930 @@
+/*
+ * Gabriel landing page: Panel_Mirror styles.
+ *
+ * Adapted by hand from the panel-region rules of src/panel.css (read only;
+ * nothing is imported or fetched). Every rule is scoped under .gb-panel, the
+ * root that js/simulator.js places in the dock, so nothing here reaches the
+ * replica pages or the landing page. Resets use :where() so they never win
+ * over a component rule.
+ *
+ * Not copied: html/body height and overflow, the dark page header, and the
+ * viewport media queries (the dock has its own size, see simulator.css).
+ * The extension's custom properties are re-pointed at the --gb-* tokens with
+ * the same values. Fonts are the system stacks from tokens.css. No url().
+ *
+ * Differences from the extension, on purpose:
+ *   - #loading is positioned inside the panel instead of covering the window.
+ *   - Rules for the site-only additions (.gb-log, .gb-source, .gb-notice,
+ *     .gb-turn-source) are at the end.
+ */
+
+.gb-panel {
+  --gbp-ink: var(--gb-ink);
+  --gbp-muted: var(--gb-muted);
+  --gbp-line: var(--gb-line);
+  --gbp-line-strong: var(--gb-border-strong);
+  --gbp-paper: var(--gb-paper);
+  --gbp-surface: #ffffff;
+  --gbp-accent: var(--gb-accent);
+  --gbp-tint: var(--gb-tint);
+  --gbp-press: #d3dbe6;
+  --gbp-space-1: 4px;
+  --gbp-space-2: 8px;
+  --gbp-space-3: 12px;
+  --gbp-space-4: 16px;
+  --gbp-radius-card: 8px;
+  --gbp-radius-control: 6px;
+  --gbp-shadow-card: 0 1px 2px rgb(23 35 53 / 0.1), 0 2px 6px rgb(23 35 53 / 0.06);
+  --gbp-shadow-expanded: 0 4px 12px rgb(23 35 53 / 0.16);
+  --gbp-card-h: 124px;
+  --gbp-row-h: calc(24px + var(--gbp-card-h));
+  --gbp-detail-lines: 3;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px clamp(12px, 3.5vw, 16px) 4px;
+  background: var(--gbp-paper);
+  color: var(--gbp-ink);
+  font: 14px/1.5 var(--gb-font-body);
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gbp-line-strong) transparent;
+}
+
+.gb-panel *,
+.gb-panel *::before,
+.gb-panel *::after {
+  box-sizing: border-box;
+}
+
+.gb-panel [hidden] {
+  display: none !important;
+}
+
+/* ---------- Resets (zero specificity) ---------- */
+
+:where(.gb-panel) button,
+:where(.gb-panel) input,
+:where(.gb-panel) textarea {
+  font: inherit;
+}
+
+:where(.gb-panel) button {
+  cursor: pointer;
+  min-height: 44px;
+}
+
+:where(.gb-panel) textarea,
+:where(.gb-panel) input {
+  caret-color: var(--gb-accent);
+  accent-color: var(--gb-accent);
+}
+
+:where(.gb-panel) summary {
+  color: var(--gb-accent);
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+:where(.gb-panel) h1,
+:where(.gb-panel) h2,
+:where(.gb-panel) h3 {
+  text-wrap: balance;
+}
+
+:where(.gb-panel) ::selection {
+  background: var(--gb-tint);
+  color: var(--gb-ink);
+}
+
+.gb-panel .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Focus: 2px accent ring, offset 2px; inside clipped containers it goes inward. */
+.gb-sim .gb-panel :focus-visible {
+  outline: 2px solid var(--gbp-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.gb-sim .gb-panel .carousel-arrow:focus-visible,
+.gb-sim .gb-panel .slide:focus-visible,
+.gb-sim .gb-panel #turns-region:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Headings and text ---------- */
+
+.gb-panel h1,
+.gb-panel h3 {
+  font-family: var(--gb-font-display);
+  line-height: 1.12;
+}
+
+.gb-panel h1 {
+  margin: 0 0 var(--gbp-space-1);
+  font-size: 36px;
+  font-weight: normal;
+  letter-spacing: -0.035em;
+}
+
+.gb-panel h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 650;
+}
+
+.gb-panel small,
+.gb-panel .muted {
+  display: block;
+  margin-top: var(--gbp-space-2);
+  color: var(--gbp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.gb-panel .intro {
+  flex: none;
+  padding-top: var(--gbp-space-4);
+  text-align: center;
+}
+
+.gb-panel #info {
+  margin: 5px 0;
+}
+
+.gb-panel #info:empty,
+.gb-panel #status:empty {
+  display: none;
+}
+
+.gb-panel #status {
+  margin: 0 0 var(--gbp-space-2);
+  color: var(--gbp-muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* While results show, the title shrinks to two lines at most. */
+.gb-panel:has(#results:not([hidden])) #source {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0 0 var(--gbp-space-1);
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.gb-panel:has(#results:not([hidden])) .intro {
+  padding-top: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.gb-panel .primary {
+  width: 100%;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: var(--gbp-radius-control);
+  background: var(--gbp-accent);
+  color: #fff;
+  font-weight: 650;
+}
+
+.gb-panel .primary:hover {
+  filter: brightness(0.9);
+}
+
+.gb-panel .primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.gb-panel #analysis {
+  margin: 20px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.gb-panel #analyze {
+  width: auto;
+  padding-inline: 24px;
+}
+
+.gb-panel .quote-link,
+.gb-panel .suggestion {
+  display: block;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--gbp-accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gb-panel .show-more {
+  display: inline-block;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--gbp-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Friendly message (kept hidden by script) ---------- */
+
+.gb-panel #friendly {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--gbp-accent);
+  border-radius: var(--gbp-radius-card);
+  background: var(--gbp-tint);
+  text-align: left;
+}
+
+.gb-panel #friendly p {
+  margin: 0 0 8px;
+}
+
+.gb-panel #friendly button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--gbp-accent);
+  border-radius: var(--gbp-radius-control);
+  background: var(--gbp-surface);
+  color: var(--gbp-accent);
+  font-weight: 600;
+}
+
+.gb-panel #friendly button:hover {
+  background: var(--gbp-tint);
+}
+
+/* ---------- Loading dialog: orbit composition ---------- */
+
+.gb-panel #loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 20px;
+  color: #f3f5f8;
+  background: radial-gradient(ellipse at 50% 42%, #2b3c52, #101b2b 70%);
+}
+
+.gb-panel #loading[open] {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.gb-panel .composition {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.gb-panel .orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(55%, 180px);
+  aspect-ratio: 1;
+  margin: 0 auto 32px;
+}
+
+.gb-panel .orbit img {
+  position: relative;
+  display: block;
+  width: 56%;
+  height: auto;
+}
+
+.gb-panel .orbit::before,
+.gb-panel .orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #586a80;
+  border-top: 3px solid #d2dfed;
+  border-radius: 50%;
+  animation: gbp-orbit 4s linear infinite;
+}
+
+.gb-panel .orbit::after {
+  inset: 12%;
+  border-color: #526177;
+  border-bottom: 2px solid #a6b7cb;
+  animation-direction: reverse;
+  animation-duration: 6s;
+}
+
+.gb-panel #phase {
+  margin: 0 0 10px;
+  color: #c0cddd;
+  font-size: 14px;
+}
+
+.gb-panel #phrase {
+  min-height: 2.3em;
+  margin: 0;
+  font: clamp(23px, 7vw, 32px) / 1.15 var(--gb-font-display);
+  text-wrap: balance;
+}
+
+@keyframes gbp-orbit {
+  to { transform: rotate(1turn); }
+}
+
+/* ---------- Results and carousels ---------- */
+
+/* The panel scrolls as a whole, so nothing inside it may shrink and overlap. */
+.gb-panel > main {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  min-width: 0;
+}
+
+.gb-panel > main > * {
+  flex: none;
+}
+
+.gb-sim .gb-panel [tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+.gb-panel #results {
+  flex: none;
+  min-width: 0;
+}
+
+.gb-panel #empty-findings {
+  margin: 10px 0;
+  color: var(--gbp-muted);
+}
+
+.gb-panel #carousels {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, var(--gbp-row-h));
+  row-gap: var(--gbp-space-2);
+}
+
+.gb-panel .carousel {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gb-panel .carousel:nth-child(1) { grid-row: 1; }
+.gb-panel .carousel:nth-child(2) { grid-row: 2; }
+.gb-panel .carousel:nth-child(3) { grid-row: 3; }
+
+.gb-panel .carousel.is-expanded {
+  grid-row: 1 / 4;
+  position: relative;
+  z-index: 1;
+  background: var(--gbp-paper);
+  border-radius: var(--gbp-radius-card);
+  box-shadow: var(--gbp-shadow-expanded);
+}
+
+.gb-panel .carousel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gbp-space-2);
+  height: 20px;
+  margin: 0 0 var(--gbp-space-1);
+}
+
+.gb-panel .carousel-label {
+  display: flex;
+  align-items: center;
+  gap: var(--gbp-space-1);
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--gbp-ink);
+}
+
+.gb-panel .carousel-label .glyph {
+  flex: none;
+  color: var(--gbp-muted);
+}
+
+.gb-panel .carousel-count {
+  margin-left: var(--gbp-space-1);
+  color: var(--gbp-muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-panel .carousel-position {
+  flex: none;
+  color: var(--gbp-muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-panel .carousel-more {
+  flex: none;
+  min-width: 32px;
+  min-height: 32px;
+  margin-block: -6px;
+  padding: 0 var(--gbp-space-2);
+  border: 0;
+  border-radius: var(--gbp-radius-control);
+  background: transparent;
+  color: var(--gbp-accent);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: background-color 120ms ease-out;
+}
+
+.gb-panel .carousel-more:hover,
+.gb-panel .carousel-arrow:hover:not(:disabled) {
+  background: var(--gbp-tint);
+}
+
+.gb-panel .carousel-more:active,
+.gb-panel .carousel-arrow:active:not(:disabled) {
+  background: var(--gbp-press);
+}
+
+.gb-panel .carousel-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  height: var(--gbp-card-h);
+  background: var(--gbp-surface);
+  border: 1px solid var(--gbp-line);
+  border-radius: var(--gbp-radius-card);
+  box-shadow: var(--gbp-shadow-card);
+  overflow: hidden;
+}
+
+.gb-panel .carousel.is-expanded .carousel-card {
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+.gb-panel .carousel-arrow {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gbp-radius-control);
+  background: transparent;
+  color: var(--gbp-accent);
+  transition: background-color 120ms ease-out;
+}
+
+.gb-panel .carousel-arrow:disabled {
+  background: transparent;
+  color: var(--gbp-accent);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gb-panel .carousel-arrow svg {
+  display: block;
+  pointer-events: none;
+}
+
+.gb-panel .slide {
+  min-width: 0;
+  padding: var(--gbp-space-2) 0;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.gb-panel .carousel.is-expanded .slide {
+  padding-inline: var(--gbp-space-1);
+}
+
+.gb-panel .slide.expanded-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gbp-line-strong) transparent;
+}
+
+.gb-panel .carousel article {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  animation: gbp-slide-in 150ms ease-out;
+}
+
+.gb-panel .card-head {
+  margin: 0;
+  color: var(--gbp-ink);
+  font: 600 16px/20px var(--gb-font-display);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.gb-panel .card-head h3 {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.gb-panel .card-head .cat {
+  color: var(--gbp-muted);
+  font: 400 12px/16px var(--gb-font-body);
+}
+
+.gb-panel .detail {
+  margin: var(--gbp-space-1) 0 0;
+  color: var(--gbp-ink);
+  font-size: 14px;
+  line-height: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--gbp-detail-lines);
+  line-clamp: var(--gbp-detail-lines);
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.gb-panel .empty-note {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--gbp-space-2);
+  color: var(--gbp-muted);
+  text-align: center;
+}
+
+.gb-panel .carousel:not(.is-expanded) .evidence,
+.gb-panel .carousel:not(.is-expanded) .suggestion {
+  display: none;
+}
+
+.gb-panel .carousel.is-expanded .card-head,
+.gb-panel .carousel.is-expanded .detail {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.gb-panel .carousel.is-expanded .evidence {
+  margin: var(--gbp-space-1) 0 0;
+}
+
+.gb-panel .carousel.is-expanded .suggestion {
+  min-height: 32px;
+  margin: var(--gbp-space-1) 0 0;
+  padding: var(--gbp-space-1) 0;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.gb-panel .evidence summary {
+  min-height: 32px;
+  padding: var(--gbp-space-1) 0;
+}
+
+/* ---------- Quotations ---------- */
+
+.gb-panel blockquote {
+  margin: 10px 0 2px;
+  padding: 4px 12px;
+  border-left: 3px solid #718198;
+  font: 14px/20px var(--gb-font-display);
+  white-space: pre-wrap;
+}
+
+.gb-panel .quote small {
+  margin-top: 2px;
+}
+
+/* ---------- Conversation ---------- */
+
+.gb-panel #chat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--gbp-space-2);
+  padding-top: var(--gbp-space-2);
+  border-top: 1px solid var(--gbp-line);
+}
+
+.gb-panel #turns-region {
+  min-height: 0;
+  border-radius: 4px;
+}
+
+.gb-panel #turns-region.scrolls {
+  flex: none;
+  min-height: 96px;
+  max-height: 40dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gbp-line-strong) transparent;
+}
+
+.gb-panel #turns article {
+  padding: 13px 0 6px;
+  border-top: 1px solid var(--gbp-line);
+}
+
+.gb-panel #turns h3 {
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.gb-panel #turns article p {
+  margin: 7px 0;
+}
+
+.gb-panel #turns p.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.gb-panel #ask {
+  margin: 4px 0 0;
+}
+
+.gb-panel #ask label {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.gb-panel textarea {
+  display: block;
+  width: 100%;
+  height: 56px;
+  min-height: 44px;
+  margin: 4px 0 var(--gbp-space-2);
+  padding: 8px;
+  border: 1px solid var(--gbp-line-strong);
+  border-radius: var(--gbp-radius-card);
+  background: var(--gbp-surface);
+  color: var(--gbp-ink);
+  line-height: 18px;
+  resize: none;
+}
+
+/* ---------- Upload footer (non-functional) ---------- */
+
+.gb-panel > footer {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 0 16px;
+  background: var(--gbp-paper);
+  text-align: center;
+}
+
+.gb-panel #pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 36px;
+  color: var(--gbp-muted);
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.gb-panel #pick span {
+  font-weight: 400;
+}
+
+.gb-panel #pick:focus-within {
+  outline: 2px solid var(--gbp-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Site-only additions ---------- */
+
+.gb-panel .gb-source {
+  margin: var(--gbp-space-2) 0 0;
+  text-align: center;
+}
+
+.gb-panel .gb-source p,
+.gb-panel .gb-turn-source {
+  margin: 0;
+  color: var(--gbp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.gb-panel .gb-notice {
+  padding: 4px 8px;
+  border: 1px solid var(--gbp-line-strong);
+  border-left-width: 4px;
+  border-radius: 4px;
+  color: var(--gbp-ink);
+  text-align: left;
+}
+
+.gb-panel .gb-log {
+  margin: var(--gbp-space-2) 0;
+  border: 1px solid var(--gbp-line-strong);
+  border-radius: var(--gbp-radius-card);
+  background: var(--gbp-surface);
+}
+
+.gb-panel .gb-log > summary {
+  min-height: 44px;
+  padding: 10px var(--gbp-space-2);
+  font-weight: 650;
+}
+
+.gb-panel .gb-log-list {
+  display: grid;
+  gap: var(--gbp-space-2);
+  margin: 0;
+  padding: 0 var(--gbp-space-2) var(--gbp-space-2);
+  list-style: none;
+}
+
+.gb-panel .gb-log-entry {
+  min-width: 0;
+  padding: var(--gbp-space-2);
+  background: var(--gbp-tint);
+  border-left: 4px solid var(--gbp-line-strong);
+  border-radius: 4px;
+}
+
+.gb-panel .gb-log-result {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.gb-panel .gb-log-verified {
+  border-left-color: var(--gbp-accent);
+}
+
+.gb-panel .gb-log-verified .gb-log-result::before {
+  content: '\2713\00a0';
+}
+
+.gb-panel .gb-log-rejected {
+  border-left-style: double;
+  border-left-width: 8px;
+  border-left-color: var(--gb-emphasis);
+}
+
+.gb-panel .gb-log-rejected .gb-log-result {
+  color: var(--gb-emphasis);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gb-panel .gb-log-rejected .gb-log-result::before {
+  content: '\2715\00a0';
+}
+
+.gb-panel .gb-log-quote {
+  margin: 4px 0 0;
+}
+
+.gb-panel .gb-log-reason {
+  margin-top: 2px;
+}
+
+@keyframes gbp-slide-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-panel .orbit::before,
+  .gb-panel .orbit::after {
+    animation: none;
+  }
+
+  .gb-panel .slide,
+  .gb-panel .slide *,
+  .gb-panel .carousel article,
+  .gb-panel .carousel-arrow,
+  .gb-panel .carousel-more,
+  .gb-panel .show-more,
+  .gb-panel #turns-region {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Isolation from the landing page (narrative.css) ----------
+   The panel lives inside a .scene and contains a <main>, so the page rules
+   .scene h1/h2/h3/p/ul/li and main { padding-top } would leak in. */
+.gb-sim .gb-panel > main {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+.gb-sim .gb-panel h2,
+.gb-sim .gb-panel .carousel-label {
+  margin: 0;
+  font-family: var(--gb-font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 650;
+  text-wrap: auto;
+}
+
+.gb-sim .gb-panel h1 {
+  font-family: var(--gb-font-display);
+  font-weight: normal;
+  margin: 0 0 var(--gbp-space-1);
+}
+
+.gb-sim .gb-panel h3 {
+  margin: 0;
+}
+
+.gb-sim .gb-panel p,
+.gb-sim .gb-panel li {
+  max-width: none;
+}
+
+.gb-sim .gb-panel .card-head h3 {
+  font-family: var(--gb-font-display);
+  font-weight: 600;
+}
+
+/* Origin ("Post 2", "Page 1") is shown only on an expanded card, like the extension. */
+.gb-panel .carousel:not(.is-expanded) .card-origin {
+  display: none;
+}
+
+.gb-panel .card-origin {
+  margin: 0 0 var(--gbp-space-1);
+}
+
+/* Site-only source line in the place of the real #status line. */
+.gb-panel .gb-source {
+  margin: 0 0 var(--gbp-space-2);
+}
