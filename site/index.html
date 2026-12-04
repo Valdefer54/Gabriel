@@ -36,9 +36,9 @@
   <ol class="scene-dots" aria-hidden="true">
     <li data-scene-dot="scene-problem"></li>
     <li data-scene-dot="scene-what"></li>
-    <li data-scene-dot="scene-how"></li>
     <li data-scene-dot="scene-trust"></li>
     <li data-scene-dot="scene-simulator"></li>
+    <li data-scene-dot="scene-kiro"></li>
     <li data-scene-dot="scene-run"></li>
   </ol>
 
@@ -63,19 +63,6 @@
         <li>Uploaded PDF, DOCX, Markdown and TXT files.</li>
       </ul>
       <p>Scanned PDFs need a copy with selectable text. Gabriel consults no outside sources: it works only from the text it is given.</p>
-    </section>
-
-    <!-- Scene 3: how a reading works -->
-    <section class="scene" id="scene-how" aria-labelledby="how-title" data-scene="how">
-      <h2 id="how-title" class="display">How a reading works</h2>
-      <ol class="steps">
-        <li><strong>Extract.</strong> The extension collects the readable text of the open tab or the supplied file, with page or post numbers.</li>
-        <li><strong>Start.</strong> Nothing is sent until the reader chooses Start analysis or Ask.</li>
-        <li><strong>Propose.</strong> A local Node.js service on <code>127.0.0.1</code> sends the text to the model provider, DeepSeek, which proposes findings with quotations.</li>
-        <li><strong>Verify.</strong> The service checks every quotation against the page or post it claims. A finding with a quotation that is not there is rejected.</li>
-        <li><strong>Read.</strong> The panel shows the verified findings. "Show passage on page" takes the reader to the words.</li>
-      </ol>
-      <p>Data flow: open page or file, to the local service on <code>127.0.0.1</code>, to DeepSeek, and back through the same service, which validates the response before the panel displays it.</p>
     </section>
 
     <!-- Scene 4: trust model -->
@@ -107,6 +94,28 @@
       </div>
       <p class="honesty" id="simulator-honesty">These pages are simulations. Pressing Start analysis sends the text of the simulated page to a server that runs the analysis. Nothing else is collected: no storage, no cookies, no analytics. The analysis runs on DeepSeek. The server checks each quotation verbatim against the page, and the reader judges the interpretation.</p>
       <div id="simulator-status" class="visually-hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Scene: how Kiro was configured -->
+    <section class="scene" id="scene-kiro" aria-labelledby="kiro-title" data-scene="kiro">
+      <h2 id="kiro-title" class="display">How Kiro was set up to build Gabriel</h2>
+      <p class="lede">Gabriel was built in Kiro with one steering file loaded in every session, one hook that runs the test suite, and a spec for every feature.</p>
+      <h3>Steering: <code>.kiro/steering/reading-evidence.md</code></h3>
+      <p>Included in every session (<code>inclusion: always</code>). These are the project rules Kiro followed:</p>
+      <ul>
+        <li>Keep the reader's source text, page numbers, negations and amounts intact.</li>
+        <li>The model proposes findings, the server verifies each quote against its claimed page, and the reader evaluates the interpretation.</li>
+        <li>Keep provider credentials on the server, and never store document contents in logs or session evidence.</li>
+        <li>Use English for the extension, the website, the generated analysis and the documentation. Keep evidence quotes in their original language.</li>
+        <li>Generate the built extension from <code>src/</code> with <code>npm run build</code>, and run <code>npm test</code> from the project root.</li>
+        <li>Work only in the <code>extension/</code> workspace and ignore the configuration of the retired parent project.</li>
+        <li>Treat the quote-boundary spec as an investigation: establish the current behavior before proposing a fix.</li>
+      </ul>
+      <h3>Hook: <code>.kiro/hooks/verify-reading.kiro.hook</code></h3>
+      <p>"Verify reading evidence" is triggered by hand and runs <code>npm test</code>: the regression tests for text extraction, classification, quote validation and HTTP responses.</p>
+      <h3>Specs: <code>.kiro/specs/</code></h3>
+      <p>Each change started as a spec with requirements, a design and a task list, and Kiro carried out the tasks one by one. The specs are <code>quote-boundaries</code>, <code>reading-evidence</code>, <code>panel-session-cache-carousels</code>, <code>reference-page-handling</code>, <code>panel-stacked-carousels</code>, <code>gabriel-landing-page</code> and <code>landing-realistic-lab</code>.</p>
+      <p><a href="https://github.com/Valdefer54/Gabriel/tree/main/.kiro" target="_blank" rel="noopener">See the Kiro configuration on GitHub</a></p>
     </section>
 
     <!-- Scene 6: running Gabriel -->

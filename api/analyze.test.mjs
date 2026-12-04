@@ -210,3 +210,26 @@ test('api/analyze.mjs contains no console.* call', () => {
   const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'analyze.mjs'), 'utf8');
   assert.doesNotMatch(src, /\bconsole\s*\./);
 });
+
+test('an Origin equal to the request host is accepted as same-origin', async () => {
+  const { default: handler, resetLimits } = await import('./analyze.mjs');
+  resetLimits();
+  process.env.DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || 'test-key';
+  const { Readable } = await import('node:stream');
+  const make = (headers) => {
+    const req = Readable.from([Buffer.from(JSON.stringify({ fixtureId: 'nope' }))]);
+    req.method = 'POST'; req.headers = headers; req.socket = { remoteAddress: '10.0.0.9' };
+    const res = { statusCode: 0, headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = b; } };
+    return { req, res };
+  };
+  let { req, res } = make({ origin: 'https://gabriel.example.app', host: 'gabriel.example.app' });
+  await handler(req, res, async () => ({ findings: [] }));
+  assert.equal(res.statusCode, 400, 'passes the origin check and fails later on the unknown fixture');
+  assert.equal(res.headers['Access-Control-Allow-Origin'], 'https://gabriel.example.app');
+  ({ req, res } = make({ origin: 'https://evil.example', host: 'gabriel.example.app' }));
+  await handler(req, res, async () => ({ findings: [] }));
+  assert.equal(res.statusCode, 403);
+  ({ req, res } = make({ origin: 'http://gabriel.example.app', host: 'gabriel.example.app' }));
+  await handler(req, res, async () => ({ findings: [] }));
+  assert.equal(res.statusCode, 403, 'plain http is not same-origin for a deployed host');
+});

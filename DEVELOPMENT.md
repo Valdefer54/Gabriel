@@ -65,7 +65,7 @@ python3 scripts/package_demo.py
 The script writes `release/gabriel-source.zip` and `release/gabriel-test-build.zip`. The source archive includes `.kiro/`; the test-build archive is for installation and judging, not for Kiro development.
 
 ## Deployment
-The landing page and its live demo deploy to Vercel from the repository root. Nothing is built: `vercel.json` sets `framework` to null, no build or install command, and `outputDirectory` to `.`.
+The landing page and its live demo deploy to Vercel from the repository root. Nothing is built or installed: `vercel.json` sets `framework` to null and `buildCommand` and `installCommand` to empty strings, so Vercel skips both steps and serves the repository root as it is. Do not remove those two keys: without them Vercel would run `npm install` and `npm run build`, which packages the extension and is not needed for the site.
 
 ### What gets deployed
 - Static files from the repository root, mainly `site/` (page, `css/`, `js/`), `submission/` and the documents the footer links to.
@@ -112,7 +112,7 @@ vercel deploy --prod
 Set a monthly spend limit and a balance alert on the DeepSeek account. The daily cap and per-client limits in `api/analyze.mjs` are held in memory, so each function instance keeps its own counters. They are best-effort and can be exceeded when several instances run or after a cold start. The provider-side limit is the real ceiling.
 
 ### Notes
-- Footer links use relative paths such as `../submission/JUDGES.txt` and `../DEVELOPMENT.md`. They resolve at the deployed root because `outputDirectory` is `.`. The `.kiro/` directory is not linked from the footer; link to the public repository for it instead of publishing the folder.
+- Footer links use relative paths such as `../submission/JUDGES.txt` and `../DEVELOPMENT.md`. They resolve because the repository root is served as is. The `.kiro/` directory is not linked from the footer; link to the public repository for it instead of publishing the folder.
 - Opening `site/index.html` over `file://` has no `/api/analyze`, so it shows only the labelled prepared examples. Live analysis needs `npm run demo`, `vercel dev` or a deployment.
 - Panel_Mirror: `site/js/panel.js` and `site/css/panel-mirror.css` mirror `src/panel.*`. When `src/panel.html`, `src/panel.js` or `src/panel.css` change, update the mirror in the same change and run `npm test` (`site/js/panel.parity.test.mjs` checks it). The site never imports from `src/`.
 ## Kiro workflow

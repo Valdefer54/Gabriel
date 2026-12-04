@@ -29,6 +29,13 @@ function allowedOrigins() {
   return list;
 }
 
+// The page and the endpoint are served together, so an Origin equal to the
+// request's own https host is same-origin (covers custom domains and aliases).
+function sameOrigin(req, origin) {
+  const host = req.headers?.['x-forwarded-host'] || req.headers?.host;
+  return typeof host === 'string' && /^[a-z0-9.-]+(?::\d+)?$/i.test(host) && origin === 'https://' + host;
+}
+
 function clientIp(req) {
   const forwarded = req.headers?.['x-forwarded-for'];
   const first = typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '';
@@ -90,7 +97,7 @@ export default async function handler(req, res, analyze = askDeepSeek) {
     // without it is not a browser cross-site request and falls through to the limits.
     const origin = req.headers?.origin;
     if (origin !== undefined) {
-      if (!allowedOrigins().includes(origin)) throw new Problem(403, 'This origin is not allowed.');
+      if (!allowedOrigins().includes(origin) && !sameOrigin(req, origin)) throw new Problem(403, 'This origin is not allowed.');
       extra['Access-Control-Allow-Origin'] = origin;
       extra.Vary = 'Origin';
     }

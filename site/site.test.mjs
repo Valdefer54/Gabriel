@@ -75,7 +75,7 @@ test('site files contain no analytics or key-like strings', () => {
 });
 
 test('Scene ids appear in order', () => {
-  const ids = ['scene-problem', 'scene-what', 'scene-how', 'scene-trust', 'scene-simulator', 'scene-run'];
+  const ids = ['scene-problem', 'scene-what', 'scene-trust', 'scene-simulator', 'scene-kiro', 'scene-run'];
   let last = -1;
   for (const id of ids) {
     const idx = html.indexOf('id="' + id + '"');

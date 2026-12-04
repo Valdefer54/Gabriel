@@ -21,8 +21,10 @@ const sourceFiles = (dir) =>
 const vercel = JSON.parse(read('vercel.json'));
 
 test('vercel.json is valid JSON with no build or install command', () => {
-  assert.ok(!vercel.buildCommand);
-  assert.ok(!vercel.installCommand);
+  // Empty strings (not null) tell Vercel to skip the step; null means "use the default".
+  assert.equal(vercel.buildCommand, '');
+  assert.equal(vercel.installCommand, '');
+  assert.equal(vercel.outputDirectory, undefined);
 });
 
 test('vercel.json declares api/analyze.mjs as the only function', () => {
